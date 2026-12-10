@@ -67,8 +67,8 @@
 
   <div class="stats">
     <div class="stat-card">
-      <div class="num">D-61</div>
-      <div class="label">2026 지방선거</div>
+      <div class="num">2028.04.12</div>
+      <div class="label">차기 제23대 총선</div>
     </div>
     <div class="stat-card">
       <div class="num" id="stat-commits">—</div>
@@ -85,6 +85,28 @@
   </div>
 
   <div class="timeline">
+
+    <!-- 2026-12-10 -->
+    <div class="entry milestone">
+      <div class="entry-date">2026-12-10</div>
+      <div class="entry-title">대시보드 읽기 순서 재구성 + 지방선거 전체 결과·정치 이슈 체크</div>
+      <div class="tags">
+        <span class="tag tag-feat">feature</span>
+        <span class="tag tag-improve">ux</span>
+        <span class="tag tag-fix">data-fix</span>
+      </div>
+      <div class="entry-body">
+        <p>대시보드를 "지금 국면 → 오늘 시장 → 테마 흐름 → 많이 움직인 곳 → 정치 이슈 → AI 요약 → 전체 표" 순서의 번호 섹션으로 재구성했습니다.</p>
+        <ul>
+          <li>오늘 시장 한눈에: 상승·하락 비율 막대와 자동 요약 문장, 누르면 표가 걸러지는 요약 타일</li>
+          <li>정치 이슈 체크 카드 신설 (<code>config/political_issues.yaml</code>) — 한준호 행안부 장관 후보자 청문회, 11·23 개각의 테마주 영향 점검</li>
+          <li>제9회 지방선거 16개 광역단체장 결과 전체 반영, 지방선거 후보 74명 결과 정리 (당선·낙선·경선 낙선·본선 미진출)</li>
+          <li>정정: 정원오 — 민주당 경선 낙선이 아니라 서울시장 본선에서 오세훈에 역전패</li>
+          <li>전체 표에 등락률 막대 추가, 상태 열을 거래량 열에 통합, 차트는 펼칠 때만 로드</li>
+          <li>통합 검색에서 관련주가 없는 정치인(국회의원·지방선거 후보)도 이름으로 찾기</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- 2026-04-03 -->
     <div class="entry milestone">

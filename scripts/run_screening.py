@@ -5,6 +5,7 @@ PollStock 스크리닝 스크립트
 """
 import sys, json, datetime
 from pathlib import Path
+import yaml
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).parent.parent
@@ -89,6 +90,22 @@ def build_election_outcomes(election_result: dict, candidate_stocks: dict) -> tu
         "date": election_result.get("date", ""),
         "candidates": candidates,
     }, impacts
+
+
+def load_political_issues(today: str) -> list[dict]:
+    """config/political_issues.yaml → 대시보드 '정치 이슈 체크' (만료된 이슈 제외, 최신순)"""
+    path = ROOT / "config" / "political_issues.yaml"
+    if not path.exists():
+        return []
+    try:
+        with open(path, encoding="utf-8") as f:
+            issues = (yaml.safe_load(f) or {}).get("issues") or []
+    except Exception as e:
+        print(f"정치 이슈 로드 실패 (무시): {e}")
+        return []
+    active = [i for i in issues if isinstance(i, dict) and str(i.get("expires") or "9999-12-31") >= today]
+    active.sort(key=lambda i: str(i.get("updated") or i.get("date") or ""), reverse=True)
+    return active
 
 
 class SafeEncoder(json.JSONEncoder):
@@ -334,6 +351,10 @@ def main():
         })
     print(f"지방선거 후보: {len(all_local_candidates)}명")
 
+    # 정치 이슈 체크 (수동 큐레이션 — 테마주 영향 점검)
+    political_issues = load_political_issues(today)
+    print(f"정치 이슈: {len(political_issues)}건")
+
     # 여론조사 수집 + 호재/악재 시그널 분석
     pdc = PollDataCollector(data_dir=str(ROOT / "data" / "polls"))
     poll_signal_summary = {}
@@ -476,6 +497,7 @@ def main():
             "members": assembly_members,
         },
         "local_candidates": all_local_candidates,
+        "political_issues": political_issues,
         "poll_signals": poll_signal_summary,
         "election_predictions": election_predictions,
         "election_outcomes": election_outcomes,
