@@ -52,14 +52,16 @@
     a{color:var(--accent);}
     :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     .container{max-width:1280px;margin:0 auto;padding:20px;}
-    header{text-align:center;padding:26px 0 8px;}
-    header h1{font-size:1.75rem;letter-spacing:-.02em;}
-    header .sub{color:var(--muted);font-size:.95rem;margin-bottom:6px;}
-    .status-line{font-size:.9rem;color:var(--text);}
-    .status-line b{color:var(--warn);}
-    .update-line{font-size:.78rem;color:var(--muted);margin-top:2px;}
-    .disclaimer{margin-top:10px;padding:6px 14px;background:rgba(232,83,74,.08);border:1px solid rgba(232,83,74,.22);border-radius:var(--radius-sm);color:var(--bad);font-size:.8rem;font-weight:600;display:inline-block;}
-    .stale-warn{display:none;margin:10px auto 0;max-width:720px;padding:8px 14px;border-radius:var(--radius-sm);background:rgba(214,162,48,.1);border:1px solid rgba(214,162,48,.35);color:var(--warn);font-size:.82rem;}
+    /* 헤더: 왼쪽 브랜드 · 오른쪽 데이터 기준 시각 */
+    .site-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap;padding:20px 0 12px;border-bottom:1px solid var(--border);}
+    .site-head h1{font-size:1.5rem;letter-spacing:-.02em;line-height:1.25;}
+    .site-head .brand-ko{color:var(--muted);font-weight:600;font-size:1.05rem;margin-left:2px;}
+    .site-head .sub{color:var(--muted);font-size:.86rem;}
+    .head-meta{text-align:right;}
+    .update-line{font-size:.8rem;color:var(--text);}
+    .update-line b{color:var(--accent);font-weight:600;}
+    .disclaimer{font-size:.72rem;color:#d98a85;margin-top:2px;}
+    .stale-warn{display:none;margin:10px 0 0;padding:8px 14px;border-radius:var(--radius-sm);background:rgba(214,162,48,.1);border:1px solid rgba(214,162,48,.35);color:var(--warn);font-size:.82rem;}
     .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0;}
     .metric-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center;}
     .metric-card .value{font-size:1.5rem;font-weight:700;line-height:1.3;}
@@ -182,49 +184,108 @@
     /* 국면 히어로 */
     .hero{background:linear-gradient(135deg,#1a2233 0%,#161c2a 100%);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:14px 0;}
     .hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;}
-    .hero-kicker{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--warn);}
-    .hero-title{font-size:1.35rem;margin:2px 0 4px;border:none;padding:0;}
+    .hero .step-title{border:none;padding:0;margin:0 0 2px;font-size:.82rem;color:var(--warn);}
+    .hero .step-num{background:var(--warn);color:#1c1605;}
+    .hero-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px;}
     .hero-pattern{color:var(--muted);font-size:.9rem;}
     .hero-signal{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(214,162,48,.14);color:var(--warn);}
     .hero-dday{display:flex;gap:10px;}
     .dday-box{background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:var(--radius);padding:8px 14px;text-align:center;min-width:120px;}
     .dday-box .big{font-size:1.5rem;font-weight:800;line-height:1.2;}
     .dday-box .lbl{font-size:.7rem;color:var(--muted);}
-    .cycle-steps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 6px;}
-    .cycle-steps li{position:relative;font-size:.68rem;color:var(--muted);text-align:center;padding-top:14px;line-height:1.3;}
+    .cycle-steps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:16px 0 4px;}
+    .cycle-steps li{position:relative;font-size:.74rem;color:var(--muted);text-align:center;padding-top:14px;line-height:1.3;}
     .cycle-steps li::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;border-radius:3px;background:var(--border);}
     .cycle-steps li.done::before{background:rgba(214,162,48,.35);}
-    .cycle-steps li.current{color:var(--text);font-weight:700;}
+    .cycle-steps li.current{color:var(--warn);font-weight:800;}
     .cycle-steps li.current::before{background:var(--warn);box-shadow:0 0 8px rgba(214,162,48,.6);}
-    .hero-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:12px;}
-    .hero-tip{background:rgba(0,0,0,.16);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:8px 10px;font-size:.82rem;line-height:1.5;}
-    .election-mini{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.85rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin:10px 0;}
+    .cycle-caption{font-size:.78rem;color:var(--muted);text-align:center;margin-bottom:4px;}
+    .cycle-caption b{color:var(--text);}
+    .hero-tips-wrap{margin-top:12px;}
+    .hero-tips-label{font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:6px;}
+    .hero-tips{list-style:none;counter-reset:tip;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;}
+    .hero-tip{counter-increment:tip;position:relative;background:rgba(0,0,0,.16);border-radius:var(--radius-sm);padding:8px 10px 8px 34px;font-size:.84rem;line-height:1.5;}
+    .hero-tip::before{content:counter(tip);position:absolute;left:10px;top:9px;width:17px;height:17px;border-radius:50%;background:rgba(78,150,230,.2);color:var(--accent);font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+    .election-mini{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.84rem;border-top:1px solid var(--border);margin-top:14px;padding-top:12px;}
     .election-mini .seats{font-weight:700;}
+    .election-mini .mini-sep{color:var(--border);}
     /* 테마 보드 */
     .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
-    .theme-tile{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;cursor:pointer;transition:transform .12s,border-color .15s;text-align:left;color:var(--text);font:inherit;}
+    .theme-tile{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;cursor:pointer;transition:transform .12s,border-color .15s;text-align:left;color:var(--text);font:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;}
     .theme-tile:hover{border-color:var(--accent);transform:translateY(-1px);}
     .theme-tile .t-name{font-weight:700;font-size:.9rem;}
     .theme-tile .t-avg{font-size:1.25rem;font-weight:800;margin:2px 0;}
     .theme-tile .t-meta{font-size:.72rem;color:var(--muted);}
     .notice{background:rgba(78,150,230,.07);border:1px solid rgba(78,150,230,.28);border-radius:var(--radius);padding:14px 16px;font-size:.88rem;line-height:1.7;}
     .notice strong{color:var(--accent);}
-    .glossary{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-top:12px;font-size:.84rem;}
-    .glossary summary{cursor:pointer;font-weight:600;color:var(--accent);}
-    .glossary dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin-top:10px;}
-    .glossary dt{font-weight:700;} .glossary dd{color:var(--muted);}
+    /* 읽는 법 (접이식) */
+    .guide{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin:0 0 8px;font-size:.84rem;}
+    .guide summary{cursor:pointer;font-weight:600;color:var(--accent);}
+    .guide-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 24px;margin-top:10px;}
+    .guide-steps{margin-left:18px;line-height:1.6;} .guide-steps li{margin:3px 0;color:var(--muted);} .guide-steps b{color:var(--text);}
+    .guide dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;align-content:start;}
+    .guide dt{font-weight:700;} .guide dd{color:var(--muted);}
     .md{font-size:.9rem;line-height:1.75;}
     .md h3,.md h4,.md h5{font-size:.98rem;margin:14px 0 6px;color:var(--text);}
     .md h3:first-child,.md h4:first-child,.md h5:first-child{margin-top:0;}
     .md p{margin:6px 0;} .md ul{margin:6px 0 6px 20px;} .md li{margin:3px 0;}
     .md hr{border:none;border-top:1px solid var(--border);margin:12px 0;}
     .md strong{color:#f3f6fb;}
-    /* 대시보드 요약 카드 */
-    .dash-card{position:relative;overflow:hidden;}
-    .dash-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
-    .dash-card--accent::before{background:var(--accent);}
-    .dash-card--up::before{background:var(--up);}
-    .dash-card--warn::before{background:var(--warn);}
+    /* 대시보드: 번호 매긴 섹션 (숨겨진 섹션은 번호에서 빠짐) */
+    #page-dashboard{counter-reset:dstep;}
+    .dash-step{counter-increment:dstep;scroll-margin-top:56px;}
+    .step-title{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;}
+    .step-title small{color:var(--muted);font-weight:400;font-size:.78rem;margin-left:4px;}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;font-weight:800;margin-right:6px;flex-shrink:0;}
+    .step-num::before{content:counter(dstep);}
+    .dash-toc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;margin:0 0 4px;font-size:.78rem;}
+    .dash-toc button{background:none;border:none;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:var(--radius-sm);font:inherit;display:inline-flex;align-items:center;gap:5px;}
+    .dash-toc button:hover{color:var(--text);background:rgba(78,150,230,.08);}
+    .dash-toc .toc-n{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(78,150,230,.18);color:var(--accent);font-size:.65rem;font-weight:800;}
+    .dash-toc .toc-sep{color:var(--border);}
+    /* 오늘 시장 한눈에 */
+    .market-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;}
+    .market-sentence{font-size:.98rem;line-height:1.75;}
+    .market-sentence b{font-weight:800;}
+    .breadth{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 6px;background:var(--border);}
+    .breadth span{height:100%;min-width:2px;}
+    .breadth-legend{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted);}
+    .metric-card .sub{font-size:.7rem;color:var(--muted);margin-top:2px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .metric-card.clickable{cursor:pointer;transition:border-color .15s;} .metric-card.clickable:hover{border-color:var(--accent);}
+    .metric-card .value.name{font-size:1.02rem;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    /* 2열 패널 */
+    .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;}
+    .panel{border-top:2px solid var(--border);margin-bottom:0;}
+    .panel--warn{border-top-color:var(--warn);} .panel--accent{border-top-color:var(--accent);} .panel--up{border-top-color:var(--up);} .panel--muted{border-top-color:var(--muted);}
+    .panel-label{font-size:.75rem;font-weight:700;letter-spacing:.02em;margin-bottom:8px;}
+    .panel--warn .panel-label{color:var(--warn);} .panel--accent .panel-label{color:var(--accent);} .panel--up .panel-label{color:var(--up);} .panel--muted .panel-label{color:var(--text);}
+    .ai-clamp{max-height:11.5em;overflow:hidden;position:relative;font-size:.86rem;color:var(--muted);}
+    .ai-clamp::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(rgba(24,30,44,0),var(--card));}
+    .ai-clamp h3,.ai-clamp h4,.ai-clamp h5{font-size:.88rem;margin:8px 0 2px;}
+    /* 정치 이슈 체크 */
+    .issue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;}
+    .issue-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;}
+    .issue-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;align-items:center;font-size:.75rem;color:var(--muted);}
+    .issue-chip{padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;background:rgba(135,147,168,.14);color:var(--text);}
+    .issue-chip--positive{background:var(--up-tint);color:var(--up);} .issue-chip--negative{background:var(--down-tint);color:var(--down);} .issue-chip--watch{background:rgba(214,162,48,.14);color:var(--warn);}
+    .issue-title{font-size:1rem;margin:6px 0 2px;}
+    .issue-status{font-size:.8rem;color:var(--warn);font-weight:600;}
+    .issue-people{margin-top:6px;}
+    .issue-card ul{margin:8px 0 10px 18px;font-size:.84rem;line-height:1.6;}
+    .issue-impact{margin-top:auto;border-radius:var(--radius-sm);padding:8px 10px;font-size:.82rem;line-height:1.55;background:rgba(135,147,168,.08);border-left:3px solid var(--muted);}
+    .issue-impact--positive{background:var(--up-tint);border-left-color:var(--up);} .issue-impact--negative{background:var(--down-tint);border-left-color:var(--down);} .issue-impact--watch{background:rgba(214,162,48,.1);border-left-color:var(--warn);}
+    .issue-impact b{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px;}
+    .issue-src{margin-top:8px;font-size:.72rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;}
+    .tag-muted{background:rgba(135,147,168,.12);color:var(--muted);}
+    /* 전체 표: 등락률 막대 · 거래량 */
+    .chg-cell{display:flex;align-items:center;justify-content:flex-end;gap:8px;}
+    .chg-bar{position:relative;width:64px;height:6px;background:rgba(135,147,168,.12);border-radius:3px;flex-shrink:0;}
+    .chg-bar::before{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--muted);opacity:.5;}
+    .chg-bar i{position:absolute;top:0;bottom:0;border-radius:3px;}
+    .tag-party{font-size:.66rem;font-weight:600;white-space:nowrap;margin-left:2px;}
+    .chart-details{margin-top:14px;}
+    .chart-details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.85rem;padding:6px 0;}
+    .chart-details .chart-container{margin-top:8px;}
     .dash-card__label{font-size:.72rem;letter-spacing:.04em;font-weight:700;margin-bottom:8px;}
     .dash-card__sub{font-weight:400;opacity:.6;letter-spacing:0;}
     .hoverable{transition:background .15s;}
@@ -289,12 +350,19 @@
       .cycle-steps{grid-template-columns:repeat(7,minmax(38px,1fr));overflow-x:auto;}
       .cycle-steps li{font-size:.6rem;}
       .consultant-grid{grid-template-columns:1fr;}
-      .glossary dl{grid-template-columns:1fr;gap:2px;}
-      .glossary dd{margin-bottom:6px;}
+      .guide dl{grid-template-columns:1fr;gap:2px;}
+      .guide dd{margin-bottom:6px;}
       .filter-bar select{flex:1;min-width:0;}
       .theme-grid{grid-template-columns:repeat(2,1fr);gap:6px;}
       .theme-tile{padding:8px 10px;}
       .theme-tile .t-avg{font-size:1.1rem;}
+      .site-head{align-items:flex-start;}
+      .head-meta{text-align:left;}
+      .hero-title{font-size:1.25rem;}
+      .issue-grid,.two-col{grid-template-columns:1fr;}
+      .chg-bar{width:36px;}
+      .market-sentence{font-size:.92rem;}
+      .metrics .metric-card:last-child:nth-child(odd){grid-column:1 / -1;}
     }
     @media(min-width:601px) and (max-width:1024px){
       .metrics{grid-template-columns:repeat(3,1fr);}
@@ -340,14 +408,17 @@
   </div>
 
   <div id="app">
-    <header>
-      <h1>PollStock 폴스탁</h1>
-      <p class="sub">여론조사 × 주식 — 선거 사이클로 읽는 정치 테마주</p>
-      <p class="status-line" id="header-status">-</p>
-      <p class="update-line" id="update-time"></p>
-      <div class="stale-warn" id="stale-warn"></div>
-      <p class="disclaimer">본 서비스는 교육·연구 목적이며, 투자 권유가 아닙니다. 투자 판단의 책임은 본인에게 있습니다.</p>
+    <header class="site-head">
+      <div class="brand">
+        <h1>PollStock <span class="brand-ko">폴스탁</span></h1>
+        <p class="sub">선거 사이클로 읽는 정치 테마주 · 정책 테마주</p>
+      </div>
+      <div class="head-meta">
+        <p class="update-line" id="update-time"></p>
+        <p class="disclaimer">교육·연구 목적이며 투자 권유가 아닙니다 · 투자 판단의 책임은 본인에게 있습니다</p>
+      </div>
     </header>
+    <div class="stale-warn" id="stale-warn"></div>
 
     <!-- ==================== 페이지 1: 대시보드 ==================== -->
     <div class="page active" id="page-dashboard" role="tabpanel">
@@ -358,37 +429,65 @@
       <div class="search-results" id="search-results" role="listbox"></div>
     </div>
 
-    <!-- 현재 국면 히어로 -->
-    <section class="hero" id="phase-hero" aria-label="현재 선거 사이클 국면">
+    <!-- 읽는 순서 안내 (섹션 번호와 연결) -->
+    <nav class="dash-toc" id="dash-toc" aria-label="대시보드 구성"></nav>
+
+    <!-- 1. 지금 국면 -->
+    <section class="hero dash-step" id="phase-hero" data-toc="지금 국면" aria-label="현재 선거 사이클 국면">
       <div class="hero-top">
-        <div>
-          <div class="hero-kicker">지금은 어떤 국면?</div>
-          <h2 class="hero-title" id="hero-phase">-</h2>
+        <div class="hero-main">
+          <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>지금은 어떤 국면?</h2>
+          <div class="hero-title" id="hero-phase">-</div>
           <p class="hero-pattern" id="hero-pattern"></p>
           <span class="hero-signal" id="hero-signal"></span>
         </div>
         <div class="hero-dday" id="hero-dday"></div>
       </div>
       <ol class="cycle-steps" id="cycle-steps" aria-label="선거 사이클 단계"></ol>
-      <div class="hero-tips" id="hero-tips"></div>
+      <p class="cycle-caption" id="cycle-caption"></p>
+      <div class="hero-tips-wrap">
+        <div class="hero-tips-label">이 국면에서 볼 것</div>
+        <ol class="hero-tips" id="hero-tips"></ol>
+      </div>
+      <div class="election-mini" id="election-mini" style="display:none"></div>
     </section>
 
-    <!-- 지난 선거 결과 요약 (선거 이후 국면) -->
-    <div class="election-mini" id="election-mini" style="display:none"></div>
+    <details class="guide" id="dash-guide">
+      <summary>처음이신가요? 대시보드 읽는 법 · 용어 설명</summary>
+      <div class="guide-body">
+        <ol class="guide-steps">
+          <li><b>지금 국면</b> — 선거 사이클상 현재 위치입니다. 국면마다 테마주가 반복해 온 패턴(급등 → 과열 → 청산 → 선별)이 다릅니다.</li>
+          <li><b>오늘 시장</b> — 추적 종목 전체가 오늘 얼마나 오르고 내렸는지 한 줄로 요약합니다.</li>
+          <li><b>테마별 흐름</b> — 어떤 테마가 강하고 약한지 색으로 보여줍니다. 타일을 누르면 아래 전체 표가 그 테마로 걸러집니다.</li>
+          <li><b>많이 움직인 곳 · 정치 이슈</b> — 크게 움직인 종목·정치인과, 테마주에 영향을 줄 만한 정치 뉴스를 점검합니다.</li>
+          <li><b>전체 종목 표</b> — 모든 추적 종목입니다. 종목명이나 태그를 누르면 왜 테마주로 묶였는지 볼 수 있습니다.</li>
+        </ol>
+        <dl>
+          <dt>색깔</dt><dd>한국 증시 관례대로 <span class="up">상승은 빨강</span>, <span class="down">하락은 파랑</span>입니다. 색이 진할수록 변동이 큽니다.</dd>
+          <dt>등락률</dt><dd>전일 종가 대비 오늘 종가 변화율입니다.</dd>
+          <dt>거래량 배수</dt><dd>오늘 거래량 ÷ 최근 평균 거래량. 2배 이상이면 <span class="badge-surge">급등</span>으로 표시합니다.</dd>
+          <dt>정치인 관련주</dt><dd>언론 보도상 정치인의 학연·지연·경력·정책과 엮여 함께 움직이는 종목. 기업 실적과 무관한 경우가 많습니다.</dd>
+          <dt>정책 테마</dt><dd>정부 국정과제·예산(AI, 재생에너지, 조선, 원전 등)과 연결된 업종 묶음. 선거 이후에는 인물주보다 정책 테마가 차별화되는 경향이 있습니다.</dd>
+          <dt>복합 스코어</dt><dd>주가 모멘텀·거래량·여론조사·선거 사이클을 가중 합산한 0~100점 참고 지표입니다. 매수·매도 추천이 아닙니다.</dd>
+        </dl>
+      </div>
+    </details>
 
-    <div class="metrics" id="dash-metrics">
-      <div class="metric-card"><div class="value" style="color:var(--up)" id="m-up">-</div><div class="label">상승 종목</div></div>
-      <div class="metric-card"><div class="value" style="color:var(--down)" id="m-down">-</div><div class="label">하락 종목</div></div>
-      <div class="metric-card"><div class="value" style="color:var(--warn)" id="m-surge">-</div><div class="label">거래량 급등</div></div>
-      <div class="metric-card"><div class="value" id="m-avg">-</div><div class="label">추적 종목 평균 등락</div></div>
-      <div class="metric-card"><div class="value" id="m-total">-</div><div class="label">추적 종목</div></div>
-      <div class="metric-card"><div class="value" id="m-politicians" style="color:var(--accent)">-</div><div class="label">추적 정치인</div></div>
-    </div>
+    <!-- 2. 오늘 시장 한눈에 -->
+    <section class="dash-step" id="market-section" data-toc="오늘 시장">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>오늘 시장 한눈에 <small id="market-meta"></small></h2>
+      <div class="market-card">
+        <p class="market-sentence" id="market-sentence">-</p>
+        <div class="breadth" id="breadth" role="img"></div>
+        <div class="breadth-legend" id="breadth-legend"></div>
+      </div>
+      <div class="metrics" id="dash-metrics"></div>
+    </section>
 
-    <!-- 정책·인물 테마 보드 -->
-    <section id="theme-board-section" style="display:none">
-      <h2>오늘의 테마 흐름</h2>
-      <p class="section-desc">테마별 소속 종목 평균 등락률 · 타일을 누르면 아래 표가 해당 테마로 필터링됩니다</p>
+    <!-- 3. 테마별 흐름 -->
+    <section class="dash-step" id="theme-board-section" data-toc="테마 흐름" style="display:none">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>테마별 흐름</h2>
+      <p class="section-desc">테마에 속한 종목들의 평균 등락률 · 강한 순서로 정렬 · 타일을 누르면 전체 표가 그 테마로 걸러집니다</p>
       <div class="chips" id="theme-kind-chips">
         <button class="chip active" data-kind="theme">정책 테마</button>
         <button class="chip" data-kind="pol">정치인 관련주</button>
@@ -396,43 +495,52 @@
       <div class="theme-grid" id="theme-grid"></div>
     </section>
 
-    <!-- 오늘 주목 -->
-    <section id="today-highlights" style="display:none;">
-      <h2>🔥 오늘 주목 <span id="today-highlights-sub" style="color:var(--muted);font-weight:400;font-size:.78rem;"></span></h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;">
-        <div class="profile-card" style="border-top:2px solid var(--accent);">
-          <div class="dash-card__label" style="color:var(--accent);">주목 정치인 <span class="dash-card__sub">관련주 평균 등락 기준</span></div>
-          <div id="today-politicians"></div>
-        </div>
-        <div class="profile-card" style="border-top:2px solid var(--warn);">
-          <div class="dash-card__label" style="color:var(--warn);">주목 종목 <span class="dash-card__sub">등락·거래량 급등 기준</span></div>
+    <!-- 4. 오늘 많이 움직인 곳 -->
+    <section class="dash-step" id="today-highlights" data-toc="주목" style="display:none;">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>오늘 많이 움직인 곳 <small id="today-highlights-sub"></small></h2>
+      <div class="two-col">
+        <div class="profile-card panel panel--warn">
+          <div class="panel-label">많이 움직인 종목 <span class="dash-card__sub">등락폭 + 거래량 급등 기준</span></div>
           <div id="today-stocks"></div>
+        </div>
+        <div class="profile-card panel panel--accent">
+          <div class="panel-label">관련주가 움직인 정치인 <span class="dash-card__sub">관련주 평균 등락 기준</span></div>
+          <div id="today-politicians"></div>
         </div>
       </div>
     </section>
 
-    <!-- 대시보드 요약 카드 (AI·시그널·TOP종목) -->
-    <div id="dash-summary" style="display:none;margin-bottom:16px;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
-        <div class="profile-card dash-card dash-card--accent" id="dash-ai-preview">
-          <div class="dash-card__label" style="color:var(--accent);">AI 리포트 요약</div>
-          <div id="dash-ai-text" style="font-size:.875rem;line-height:1.6;color:var(--muted);max-height:96px;overflow:hidden;"></div>
+    <!-- 5. 정치 이슈 체크 -->
+    <section class="dash-step" id="issues-section" data-toc="정치 이슈" style="display:none">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>정치 이슈 체크 <small>뉴스가 테마주에 영향을 주는지 점검</small></h2>
+      <div class="issue-grid" id="issues-list"></div>
+    </section>
+
+    <!-- 6. AI 요약 · 복합 스코어 -->
+    <section class="dash-step" id="dash-summary" data-toc="AI 요약" style="display:none;">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>AI 요약 · 모델 참고 지표</h2>
+      <div class="two-col">
+        <div class="profile-card panel panel--accent" id="dash-ai-preview">
+          <div class="panel-label">AI 일일 리포트 요약 <span class="dash-card__sub">Gemini 생성 · 사실과 다를 수 있음</span></div>
+          <div class="md ai-clamp" id="dash-ai-text"></div>
           <button class="btn-link" onclick="goToPage('page-ai')">전체 리포트 보기 →</button>
         </div>
-        <div class="profile-card dash-card dash-card--up" id="dash-top-signals">
-          <div class="dash-card__label" style="color:var(--up);" id="dash-signals-label">주요 시그널</div>
+        <div class="profile-card panel panel--up" id="dash-top-signals" style="display:none">
+          <div class="panel-label">여론조사 주요 시그널 <span class="dash-card__sub">누르면 상세</span></div>
           <div id="dash-signals-body" style="font-size:.875rem;"></div>
         </div>
-        <div class="profile-card dash-card dash-card--warn" id="dash-top-stocks">
-          <div class="dash-card__label" style="color:var(--warn);">TOP 종목 <span class="dash-card__sub">복합 스코어 상위</span></div>
+        <div class="profile-card panel panel--muted" id="dash-top-stocks">
+          <div class="panel-label">복합 스코어 상위 <span class="dash-card__sub">모멘텀·거래량·사이클 합산 · 매매 추천 아님</span></div>
           <div id="dash-stocks-body" style="font-size:.875rem;"></div>
+          <button class="btn-link" onclick="goToPage('page-polls')">스코어 전체 보기 →</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 스크리닝 테이블 -->
-    <section id="screening-section">
-      <h2>테마주 스크리닝 <span style="color:var(--muted);font-weight:400;font-size:.8rem">(<span id="data-date">-</span> 종가 기준)</span></h2>
+    <!-- 7. 전체 종목 표 -->
+    <section class="dash-step" id="screening-section" data-toc="전체 표">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>전체 종목 표 <small>(<span id="data-date">-</span> 기준)</small></h2>
+      <p class="section-desc">칩·선택상자로 거르기 · 열 제목을 눌러 정렬 · 종목명이나 태그를 누르면 테마주로 묶인 이유</p>
       <div class="chips" id="quick-chips" role="group" aria-label="빠른 필터"></div>
       <div class="filter-bar">
         <label for="filter-theme">테마</label><select id="filter-theme"><option value="all">전체</option></select>
@@ -441,28 +549,15 @@
         <button class="btn-link" id="filter-reset" style="display:none">필터 초기화</button>
       </div>
       <div class="table-wrap">
-        <table><thead><tr>
-          <th>#</th><th class="sortable" data-key="name">종목명</th><th>테마 분류 <span style="font-weight:400;opacity:.7">(누르면 이유)</span></th><th class="sortable num" data-key="close">종가</th><th class="sortable num desc" data-key="change_pct">등락률</th><th class="sortable num" data-key="ratio" title="오늘 거래량 ÷ 최근 평균 거래량">거래량 배수</th><th>상태</th><th>시세</th>
+        <table class="screen-table"><thead><tr>
+          <th>#</th><th class="sortable" data-key="name">종목</th><th>왜 테마주? <span style="font-weight:400;opacity:.7">(누르면 이유)</span></th><th class="sortable num" data-key="close">종가</th><th class="sortable num desc" data-key="change_pct">등락률</th><th class="sortable num" data-key="ratio" title="오늘 거래량 ÷ 최근 평균 거래량">거래량</th><th>시세</th>
         </tr></thead><tbody id="tb-screening"></tbody></table>
         <div class="pagination" id="pg-screening"></div>
       </div>
-      <details class="glossary">
-        <summary>처음이신가요? 용어 설명</summary>
-        <dl>
-          <dt>등락률</dt><dd>전일 종가 대비 오늘 종가 변화율. 한국 증시 관례대로 <span class="up">상승은 빨강</span>, <span class="down">하락은 파랑</span>입니다.</dd>
-          <dt>거래량 배수</dt><dd>오늘 거래량 ÷ 최근 평균 거래량. 2배 이상이면 <span class="badge-surge">급등</span>으로 표시합니다.</dd>
-          <dt>정치인 관련주</dt><dd>언론 보도상 정치인의 학연·지연·경력·정책과 엮여 함께 움직이는 종목. 기업 실적과 무관한 경우가 많습니다.</dd>
-          <dt>정책 테마</dt><dd>정부 국정과제·예산(AI, 재생에너지, 조선, 원전 등)과 연결된 업종 묶음. 선거 이후에는 인물주보다 정책 테마가 차별화되는 경향이 있습니다.</dd>
-          <dt>국면</dt><dd>선거 사이클상 현재 위치. 과거 선거마다 반복된 테마주 패턴(급등 → 과열 → 청산 → 선별)을 기준으로 구분합니다.</dd>
-          <dt>복합 스코어</dt><dd>주가 모멘텀·거래량·여론조사·선거 사이클을 가중 합산한 0~100점 참고 지표입니다. 매수·매도 추천이 아닙니다.</dd>
-        </dl>
+      <details class="chart-details" id="chart-details">
+        <summary>종목별 등락률 차트로 보기</summary>
+        <div class="chart-container"><div id="chart-bar-wrap" style="height:500px"><canvas id="chart-bar" aria-label="종목별 등락률 막대 차트"></canvas></div></div>
       </details>
-    </section>
-
-    <!-- 등락률 차트 -->
-    <section>
-      <h2>종목별 등락률</h2>
-      <div class="chart-container"><div id="chart-bar-wrap" style="height:500px"><canvas id="chart-bar" aria-label="종목별 등락률 막대 차트"></canvas></div></div>
     </section>
 
     </div><!-- /page-dashboard -->
@@ -726,7 +821,7 @@
 
     <section id="local-full-section" style="display:none">
       <h2>2026 지방선거 후보·결과 (<span id="local-total">0</span>명)</h2>
-      <p class="section-desc">결과는 주요 광역단체장 기준으로 반영되어 있으며, 나머지는 중앙선관위 최종 집계를 확인하세요.</p>
+      <p class="section-desc">16개 광역단체장 최종 결과 반영 · <b>본선 미진출</b>은 경선·공천 단계에서 본선 후보가 되지 못한 경우입니다. 득표율은 중앙선관위 최종 집계로 재확인을 권장합니다.</p>
       <div class="filter-bar">
         <label for="local-party-filter">정당</label><select id="local-party-filter"><option value="all">전체</option></select>
         <label for="local-region-filter">지역</label><select id="local-region-filter"><option value="all">전체</option></select>
@@ -849,7 +944,6 @@ function mdToHtml(md) {
   closeList();
   return html;
 }
-const stripMd = md => (md || '').replace(/^#+\s*/gm, '').replace(/\*\*/g, '').replace(/^-{3,}$/gm, '').replace(/\s+/g, ' ').trim();
 
 // KST 기준 현재 시각 (브라우저 시간대와 무관)
 function kstNow() { const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); }
@@ -900,9 +994,12 @@ gSearch.addEventListener('input', function () {
     if ([r.name, r.ticker, ...(r.tags || [])].some(s => (s || '').toLowerCase().includes(q)))
       items.push({type: 'stock', key: r.ticker, name: r.name, sub: r.ticker, detail: `<span class="${chgCls(r.change_pct)}">${fmtPct(r.change_pct)}</span> · ${fmtWon(r.close)} · ${(r.tags || []).slice(0, 2).map(esc).join(', ')}`});
   }
-  for (const [name, info] of Object.entries(DATA.candidate_stocks || {})) {
-    if ([name, info.party, info.region, info.role].some(s => (s || '').toLowerCase().includes(q)))
-      items.push({type: 'cand', key: name, name, sub: '', detail: esc(`${info.party || ''} · ${info.region || ''} · ${info.role || ''}`)});
+  // 정치인: 관련주 보유자 우선, 이어서 지방선거 후보·국회의원 (이름 검색 시)
+  const pols = _allPoliticians.length ? _allPoliticians : Object.entries(DATA.candidate_stocks || {}).map(([name, i]) => ({name, ...i, stocks: i.stocks || []}));
+  for (const p of pols) {
+    const fields = p.stocks.length ? [p.name, p.party, p.region, p.role] : [p.name];
+    if (fields.some(s => (s || '').toLowerCase().includes(q)))
+      items.push({type: 'cand', key: p.name, name: p.name, sub: p.stocks.length ? `관련주 ${p.stocks.length}` : '', detail: esc([p.party, p.region, p.role].filter(Boolean).join(' · '))});
   }
   if (!items.length) { box.innerHTML = '<div class="sr-item" style="color:var(--muted);justify-content:center;">검색 결과 없음</div>'; box.classList.add('show'); return; }
   box.innerHTML = items.slice(0, 12).map(it => {
@@ -1002,14 +1099,16 @@ function render(data) {
   run(() => renderHeader(data), 'Header');
   run(() => renderHero(data), 'Hero');
   run(() => renderElectionMini(data), 'ElectionMini');
-  run(() => renderMetrics(data, results), 'Metrics');
+  run(() => renderMarket(data, results), 'Market');
   run(() => renderThemeBoard(results), 'ThemeBoard');
   run(() => renderTodayHighlights(data), 'TodayHighlights');
   run(() => renderDashSummary(data, results), 'DashSummary');
   run(() => initScreening(data, results), 'Screening');
-  loadChartJs().then(() => run(() => renderChart(results), 'Chart'));
+  run(() => initChartDetails(), 'Chart');
   run(() => renderHotPoliticians(data.candidate_stocks || {}, data.candidate_market_summary || {}), 'HotPoliticians');
   run(() => initPolSearch(data), 'PolSearch');
+  run(() => renderIssues(data.political_issues), 'Issues');
+  run(() => buildDashToc(), 'Toc');
   run(() => renderPollsPage(data), 'PollsPage');
   run(() => renderStockPredictions(data.stock_predictions), 'StockPredictions');
   run(() => renderAccuracy(data.prediction_accuracy), 'Accuracy');
@@ -1034,15 +1133,6 @@ function render(data) {
 
 // ── 헤더: 선거 상태 + 업데이트 시각 + 신선도 경고 ──
 function renderHeader(data) {
-  const phase = data.election_phase || {};
-  const statusEl = document.getElementById('header-status');
-  const parts = [];
-  if (phase.is_post_election && phase.last_election_name)
-    parts.push(`${esc(phase.last_election_name)} 종료 D+${phase.days_since_last ?? '?'}`);
-  if (phase.phase) parts.push(`현재 <b>${esc(phase.phase)}</b>`);
-  if (phase.election_name) parts.push(`차기 ${esc(phase.election_name)} D-${phase.days_until_election ?? '?'}`);
-  statusEl.innerHTML = parts.join(' · ') || '-';
-
   const date = data.date || '';
   document.getElementById('data-date').textContent = date || '-';
   const k = kstNow();
@@ -1059,7 +1149,7 @@ function renderHeader(data) {
   } else if (date === todayK) {
     when = `${date} (오늘) 기준`;
   }
-  document.getElementById('update-time').textContent = `데이터 ${when} · 다음 업데이트 ${nextUpdateText()} (평일, 휴장일 제외)`;
+  document.getElementById('update-time').innerHTML = `데이터 <b>${esc(when)}</b> · 다음 업데이트 ${esc(nextUpdateText())} <span style="color:var(--muted)">(평일·휴장일 제외)</span>`;
 
   const ageDays = date ? Math.round((new Date(todayK) - new Date(date)) / 86400000) : 0;
   const warn = document.getElementById('stale-warn');
@@ -1090,8 +1180,13 @@ function renderHero(data) {
   document.getElementById('cycle-steps').innerHTML = TIMELINE.map((t, i) =>
     `<li class="${i === curIdx ? 'current' : curIdx >= 0 && i < curIdx ? 'done' : ''}" title="${esc(t.phase)} (${esc(t.period)}) — ${esc(t.pattern)}"${i === curIdx ? ' aria-current="step"' : ''}>${esc(t.short)}</li>`
   ).join('');
+  if (curIdx >= 0) {
+    const cur = TIMELINE[curIdx], next = TIMELINE[curIdx + 1];
+    document.getElementById('cycle-caption').innerHTML = `지금 <b>${esc(cur.short)}</b> (${esc(cur.period)})` +
+      (next ? ` → 다음 <b>${esc(next.short)}</b> (${esc(next.period.split(' ~ ')[0])}~): ${esc(next.pattern)}` : '');
+  }
   const tips = PHASE_TIPS[phase.phase] || (phase.pattern ? [phase.pattern] : []);
-  document.getElementById('hero-tips').innerHTML = tips.map(t => `<div class="hero-tip">${esc(t)}</div>`).join('');
+  document.getElementById('hero-tips').innerHTML = tips.map(t => `<li class="hero-tip">${esc(t)}</li>`).join('');
 }
 
 // ── 지난 선거 결과 한 줄 요약 (대시보드) ──
@@ -1100,24 +1195,66 @@ function renderElectionMini(data) {
   if (!er || !er.result || !phase.is_post_election) return;
   const bp = er.result.metro_by_party || {};
   const el = document.getElementById('election-mini');
-  el.innerHTML = `<span>🗳️ <strong>${esc(er.name || '지난 선거')}</strong> 결과</span>
+  const g = outcomeStockGroups(data);
+  const avgOf = arr => { const v = arr.map(s => s.change_pct).filter(x => num(x) != null); return v.length ? mean(v) : null; };
+  const aw = avgOf(g.win), al = avgOf(g.lose);
+  const today = (aw != null || al != null) ? `<span class="mini-sep">|</span><span>오늘 당선자 관련주 <strong style="color:${chgColor(aw)}">${aw == null ? '-' : fmtPct(aw)}</strong> · 낙선·탈락자 관련주 <strong style="color:${chgColor(al)}">${al == null ? '-' : fmtPct(al)}</strong></span>` : '';
+  el.innerHTML = `<span>🗳️ 지난 선거 <strong>${esc(er.name || '')}</strong></span>
     <span class="seats">${esc(er.result.verdict || '')}</span>
-    <span style="color:var(--muted)">광역단체장 <span style="color:var(--dem)">민주 ${bp['더불어민주당'] ?? '-'}</span> : <span style="color:var(--ppp)">국힘 ${bp['국민의힘'] ?? '-'}</span> · 투표율 ${er.result.turnout_pct ?? '-'}%</span>
+    <span style="color:var(--muted)">광역단체장 <span style="color:var(--dem)">민주 ${bp['더불어민주당'] ?? '-'}</span> : <span style="color:var(--ppp)">국힘 ${bp['국민의힘'] ?? '-'}</span> · 투표율 ${er.result.turnout_pct ?? '-'}%</span>${today}
     <button class="btn-link" onclick="goToPage('page-polls')">결과별 관련주 보기 →</button>`;
   el.style.display = 'flex';
 }
 
-function renderMetrics(data, results) {
-  const s = data.summary || {};
-  document.getElementById('m-up').textContent = s.up ?? results.filter(r => r.change_pct > 0).length;
-  document.getElementById('m-down').textContent = s.down ?? results.filter(r => r.change_pct < 0).length;
-  document.getElementById('m-surge').textContent = s.surge_count ?? results.filter(r => r.surge).length;
+function renderMarket(data, results) {
+  const n = results.length;
+  const meta = [n ? `추적 ${n}종목` : '', data.total_politicians ? `정치인 ${data.total_politicians.toLocaleString()}명` : ''].filter(Boolean).join(' · ');
+  document.getElementById('market-meta').textContent = meta;
+  if (!n) { document.getElementById('market-sentence').textContent = '오늘 시세 데이터가 없습니다 (휴장일이거나 수집 지연).'; return; }
+  const up = results.filter(r => r.change_pct > 0).length, down = results.filter(r => r.change_pct < 0).length, flat = n - up - down;
   const avg = mean(results.map(r => r.change_pct || 0));
-  const avgEl = document.getElementById('m-avg');
-  avgEl.textContent = results.length ? fmtPct(avg) : '-';
-  avgEl.style.color = chgColor(avg);
-  document.getElementById('m-total').textContent = results.length || data.total_tracked || '-';
-  document.getElementById('m-politicians').textContent = data.total_politicians || '-';
+  const surge = results.filter(r => r.surge);
+  const ratio = (up + down) ? up / (up + down) : .5;
+  const [moodTxt, moodCls] = ratio >= .6 ? ['상승 우위', 'up'] : ratio <= .4 ? ['하락 우위', 'down'] : ['혼조', ''];
+  const themes = themeGroups(results).filter(g => g.kind === 'theme' && g.n >= 2).sort((a, b) => b.avg - a.avg);
+  const tname = g => esc(g.tag.replace(/ 테마$/, ''));
+  let txt = `오늘 추적 종목 <b>${n}개</b> 중 <b class="up">${up}개 상승</b>, <b class="down">${down}개 하락</b>${flat ? `, ${flat}개 보합` : ''} — 평균 <b class="${chgCls(avg)}">${fmtPct(avg)}</b>로 <b class="${moodCls}">${moodTxt}</b>입니다.`;
+  if (themes.length >= 2)
+    txt += ` 정책 테마 중 가장 강한 곳은 <b>${tname(themes[0])}</b> <span class="${chgCls(themes[0].avg)}">${fmtPct(themes[0].avg)}</span>, 가장 약한 곳은 <b>${tname(themes[themes.length - 1])}</b> <span class="${chgCls(themes[themes.length - 1].avg)}">${fmtPct(themes[themes.length - 1].avg)}</span>입니다.`;
+  if (surge.length) txt += ` 거래량이 평소의 2배 이상 늘어난 종목은 <b>${surge.length}개</b>입니다.`;
+  document.getElementById('market-sentence').innerHTML = txt;
+
+  const pct = v => Math.round(v / n * 100);
+  document.getElementById('breadth').innerHTML = [[up, 'var(--up)', '상승'], [flat, 'rgba(135,147,168,.45)', '보합'], [down, 'var(--down)', '하락']]
+    .filter(([v]) => v).map(([v, c, l]) => `<span style="width:${v / n * 100}%;background:${c}" title="${l} ${v}종목 (${pct(v)}%)"></span>`).join('');
+  document.getElementById('breadth').setAttribute('aria-label', `상승 ${up}, 보합 ${flat}, 하락 ${down}종목`);
+  document.getElementById('breadth-legend').innerHTML = `<span class="up">▲ 상승 ${up} (${pct(up)}%)</span><span>보합 ${flat}</span><span class="down">하락 ${down} (${pct(down)}%) ▼</span>`;
+
+  const sorted = results.slice().sort((a, b) => b.change_pct - a.change_pct);
+  const best = sorted[0], worst = sorted[sorted.length - 1];
+  const tile = (value, label, sub, onclick, extra = '') =>
+    `<div class="metric-card${onclick ? ' clickable' : ''}"${onclick ? ` role="button" tabindex="0" onclick="${onclick}" onkeydown="if(event.key==='Enter')this.click()"` : ''}>${value}<div class="label">${label}</div>${sub ? `<div class="sub"${extra}>${sub}</div>` : ''}</div>`;
+  document.getElementById('dash-metrics').innerHTML = [
+    tile(`<div class="value" style="color:${chgColor(avg)}">${fmtPct(avg)}</div>`, '평균 등락률', '추적 종목 단순 평균'),
+    tile(`<div class="value"><span class="up">${up}</span> <span style="color:var(--muted);font-size:1rem">:</span> <span class="down">${down}</span></div>`, '상승 : 하락', '누르면 상승 종목만 보기', "quickFilter('rise')"),
+    tile(`<div class="value" style="color:var(--warn)">${surge.length}</div>`, '거래량 급등', surge.length ? esc(surge.slice(0, 3).map(r => r.name).join(', ')) : '평소 거래량의 2배 이상', surge.length ? "quickFilter('surge')" : '', surge.length ? ` title="${esc(surge.map(r => r.name).join(', '))}"` : ''),
+    best ? tile(`<div class="value name">${esc(best.name)}</div>`, '최고 상승', `<span class="${chgCls(best.change_pct)}" style="font-weight:700">${fmtPct(best.change_pct)}</span> · ${esc((best.tags || [])[0] || '')}`, `jumpToStock('${jsq(best.ticker)}')`) : '',
+    worst ? tile(`<div class="value name">${esc(worst.name)}</div>`, '최대 하락', `<span class="${chgCls(worst.change_pct)}" style="font-weight:700">${fmtPct(worst.change_pct)}</span> · ${esc((worst.tags || [])[0] || '')}`, `jumpToStock('${jsq(worst.ticker)}')`) : '',
+  ].join('');
+}
+function quickFilter(key) {
+  ['filter-theme', 'filter-party', 'filter-region'].forEach(id => document.getElementById(id).value = 'all');
+  screenQuick = key; screenPage = 1;
+  renderScreening();
+  document.getElementById('screening-section').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+// ── 대시보드 목차 (보이는 섹션만, 번호는 CSS 카운터와 동일 순서) ──
+function buildDashToc() {
+  const steps = [...document.querySelectorAll('#page-dashboard .dash-step')].filter(el => el.style.display !== 'none');
+  document.getElementById('dash-toc').innerHTML = steps.map((el, i) =>
+    `<button type="button" onclick="document.getElementById('${el.id}').scrollIntoView({behavior:'smooth',block:'start'})"><span class="toc-n">${i + 1}</span>${esc(el.dataset.toc || '')}</button>`
+  ).join('<span class="toc-sep" aria-hidden="true">›</span>');
 }
 
 // ── 테마 보드: 테마별 평균 등락 타일 ──
@@ -1145,7 +1282,8 @@ function renderThemeBoard(results) {
       return `<button class="theme-tile" style="background:${bg}" onclick="filterByTheme('${jsq(g.tag)}')" title="${esc(g.tag)} ${g.n}종목 보기">
         <div class="t-name">${esc(name)}${g.kind === 'pol' ? outcomeBadge(name) : ''}</div>
         <div class="t-avg" style="color:${chgColor(g.avg)}">${fmtPct(g.avg)}</div>
-        <div class="t-meta">${g.n}종목 · <span class="up">▲${g.up}</span> <span class="down">▼${g.down}</span>${g.best ? ` · 최고 ${esc(g.best.name)}` : ''}</div>
+        <div class="t-meta">${g.n}종목 · <span class="up">▲${g.up}</span> <span class="down">▼${g.down}</span></div>
+        ${g.best ? `<div class="t-meta">최고 ${esc(g.best.name)} <span class="${chgCls(g.best.change_pct)}">${fmtPct(g.best.change_pct)}</span></div>` : ''}
       </button>`;
     }).join('') || '<p style="color:var(--muted);font-size:.85rem">해당 분류의 종목이 없습니다.</p>';
   };
@@ -1246,19 +1384,26 @@ function renderScreening() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (screenPage > totalPages) screenPage = totalPages;
   const start = (screenPage - 1) * PAGE_SIZE;
+  const scale = Math.max(3, ...all.map(r => Math.abs(r.change_pct || 0)));
+  const bar = v => {
+    const w = Math.min(Math.abs(v || 0) / scale, 1) * 50;
+    return `<span class="chg-bar" aria-hidden="true"><i style="width:${w}%;${v >= 0 ? 'left:50%' : 'right:50%'};background:${chgColor(v)}"></i></span>`;
+  };
   const rows = filtered.slice(start, start + PAGE_SIZE).map((r, i) => {
-    const tags = (r.tags || []).map(t => `<span class="tag ${t.endsWith('관련주') ? 'tag-pol' : 'tag-theme'}" onclick="showReasonModal('${jsq(r.ticker)}',event)">${esc(t)}</span>`).join('') + r._parties.map(makePartyTag).join(' ');
+    const tags = (r.tags || []).slice().sort((a, b) => (a.endsWith('테마') ? 0 : 1) - (b.endsWith('테마') ? 0 : 1))
+      .map(t => `<span class="tag ${t.endsWith('관련주') ? 'tag-pol' : 'tag-theme'}" onclick="showReasonModal('${jsq(r.ticker)}',event)">${esc(t.replace(/ 테마$/, ''))}</span>`).join('') +
+      r._parties.map(p => `<span class="tag-party" style="color:${partyColor(p)}" title="관련 정치인 소속 정당">● ${esc(p.replace('더불어민주당', '민주').replace('국민의힘', '국힘'))}</span>`).join('');
+    const ratio = num(r.ratio) != null ? `${r.ratio.toFixed(1)}배` : '-';
     return `<tr data-ticker="${esc(r.ticker)}">
       <td>${start + i + 1}</td>
       <td><span class="stock-link" onclick="showReasonModal('${jsq(r.ticker)}',event)"><strong>${esc(r.name)}</strong></span> <span style="color:var(--muted);font-size:.72rem">${esc(r.ticker)}</span></td>
       <td>${tags}</td>
       <td class="num">${(r.close || 0).toLocaleString()}</td>
-      <td class="num ${chgCls(r.change_pct)}" style="font-weight:700">${fmtPct(r.change_pct)}</td>
-      <td class="num">${num(r.ratio) != null ? r.ratio.toFixed(2) + 'x' : '-'}</td>
-      <td>${r.surge ? '<span class="badge-surge">급등</span>' : '<span style="color:var(--muted)">-</span>'}</td>
+      <td class="num"><div class="chg-cell"><span class="${chgCls(r.change_pct)}" style="font-weight:700">${fmtPct(r.change_pct)}</span>${bar(r.change_pct)}</div></td>
+      <td class="num">${r.surge ? `<span class="badge-surge" title="평소 거래량의 2배 이상">급등 ${ratio}</span>` : `<span style="color:var(--muted)">${ratio}</span>`}</td>
       <td>${tradeLinks(r.ticker)}</td></tr>`;
   });
-  document.getElementById('tb-screening').innerHTML = rows.join('') || '<tr class="empty-row"><td colspan="8">조건에 맞는 종목이 없습니다. <button class="btn-link" onclick="document.getElementById(\'filter-reset\').click()">필터 초기화</button></td></tr>';
+  document.getElementById('tb-screening').innerHTML = rows.join('') || '<tr class="empty-row"><td colspan="7">조건에 맞는 종목이 없습니다. <button class="btn-link" onclick="document.getElementById(\'filter-reset\').click()">필터 초기화</button></td></tr>';
 
   const pgEl = document.getElementById('pg-screening');
   pgEl.innerHTML = filtered.length <= PAGE_SIZE ? '' : `
@@ -1378,6 +1523,14 @@ function chartUnavailable(canvasId) {
   const c = document.getElementById(canvasId);
   if (c && c.parentElement) c.parentElement.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0;font-size:.85rem">차트 라이브러리를 불러오지 못했습니다. 새로고침하거나 표를 참고하세요.</p>';
 }
+function initChartDetails() {
+  const det = document.getElementById('chart-details');
+  det.addEventListener('toggle', () => {
+    if (!det.open || chartsRendered.bar || !DATA) return;
+    chartsRendered.bar = true;
+    loadChartJs().then(() => { try { renderChart(DATA._results || []); } catch (e) { console.error('[Chart]', e); } });
+  });
+}
 function renderChart(results) {
   if (typeof Chart === 'undefined') return chartUnavailable('chart-bar');
   const sorted = results.filter(r => num(r.change_pct) != null).sort((a, b) => b.change_pct - a.change_pct);
@@ -1400,29 +1553,20 @@ function renderChart(results) {
 function renderDashSummary(data, results) {
   let hasContent = false;
   if (data.ai_report) {
-    document.getElementById('dash-ai-text').textContent = stripMd(data.ai_report).slice(0, 220) + '…';
+    // 첫 줄 제목("[… 일일 분석 리포트 …]")은 빼고 본문만 미리보기
+    const lines = data.ai_report.trim().split('\n');
+    if (/리포트/.test(lines[0] || '') && /^\**\[/.test(lines[0].trim())) lines.shift();
+    document.getElementById('dash-ai-text').innerHTML = mdToHtml(lines.join('\n'));
     hasContent = true;
   } else document.getElementById('dash-ai-preview').style.display = 'none';
 
-  const body = document.getElementById('dash-signals-body');
+  // 여론조사 시그널: 선거 기간(후보 여론조사 활성)에만 표시. 선거 이후 당선/낙선 흐름은 ① 국면 카드 하단에 표시
   const signals = data.poll_signals?.signals || [];
   const topSig = POLLS_INACTIVE ? [] : signals.filter(s => s.signal !== 'neutral').slice(0, 3);
   if (topSig.length) {
-    body.innerHTML = topSig.map(s => `<div class="signal-clickable sig-row hoverable" onclick="showSignalDetail(${signals.indexOf(s)},event)"><strong>${esc(s.name)}</strong> <span style="color:var(--muted)">${esc(s.region || '')}</span> <span class="${s.signal.includes('bull') ? 'up' : 'down'}" style="font-weight:700">${esc(s.signal_kr || s.signal)}</span></div>`).join('');
+    document.getElementById('dash-signals-body').innerHTML = topSig.map(s => `<div class="signal-clickable sig-row hoverable" onclick="showSignalDetail(${signals.indexOf(s)},event)"><strong>${esc(s.name)}</strong> <span style="color:var(--muted)">${esc(s.region || '')}</span> <span class="${s.signal.includes('bull') ? 'up' : 'down'}" style="font-weight:700">${esc(s.signal_kr || s.signal)}</span></div>`).join('');
+    document.getElementById('dash-top-signals').style.display = 'block';
     hasContent = true;
-  } else {
-    // 선거 이후: 당선자 vs 낙선자 관련주 오늘 흐름
-    const groups = outcomeStockGroups(data);
-    if (groups.win.length || groups.lose.length) {
-      document.getElementById('dash-signals-label').textContent = '당선자 vs 낙선자 관련주 (오늘)';
-      const line = (label, arr, icon) => {
-        const vals = arr.map(s => s.change_pct).filter(v => num(v) != null);
-        return `<div class="sig-row hoverable" onclick="goToPage('page-polls')" style="display:flex;justify-content:space-between"><span>${icon} ${label} <span style="color:var(--muted);font-size:.75rem">${vals.length}종목</span></span><strong style="color:${chgColor(mean(vals))}">${vals.length ? fmtPct(mean(vals)) : '-'}</strong></div>`;
-      };
-      body.innerHTML = line('당선자 관련주', groups.win, '🏆') + line('낙선·경선 탈락자 관련주', groups.lose, '·') +
-        `<div style="font-size:.72rem;color:var(--muted);margin-top:6px">선거 종료로 후보 여론조사 시그널은 비활성 — 차기 총선 구도 형성 시 재개</div>`;
-      hasContent = true;
-    } else document.getElementById('dash-top-signals').style.display = 'none';
   }
 
   const picks = data.stock_predictions?.top_picks || [];
@@ -1448,7 +1592,6 @@ function renderDashSummary(data, results) {
 function renderTodayHighlights(data) {
   const results = data._results || [];
   const cms = data.candidate_market_summary || {};
-  const phase = data.election_phase || {};
   const pols = Object.entries(cms).filter(([, i]) => i.stock_count > 0 && num(i.avg_change_pct) != null)
     .sort((a, b) => Math.abs(b[1].avg_change_pct) - Math.abs(a[1].avg_change_pct)).slice(0, 5);
   const stocks = results.slice().sort((a, b) => (Math.abs(b.change_pct) + (b.surge ? 5 : 0)) - (Math.abs(a.change_pct) + (a.surge ? 5 : 0))).slice(0, 5);
@@ -1461,12 +1604,42 @@ function renderTodayHighlights(data) {
   }).join('') : '<p style="color:var(--muted);font-size:.8rem">관련주 데이터 없음</p>';
   document.getElementById('today-stocks').innerHTML = stocks.map(r => {
     const tag = (r.tags && r.tags.length) ? `<span class="tag ${r.tags[0].endsWith('관련주') ? 'tag-pol' : 'tag-theme'}" onclick="showReasonModal('${jsq(r.ticker)}',event)">${esc(r.tags[0])}</span>` : '';
+    const vol = num(r.ratio) != null ? (r.surge ? `<span style="color:var(--warn);font-weight:600">거래량 ${r.ratio.toFixed(1)}배</span>` : `거래량 ${r.ratio.toFixed(1)}배`) : '';
     return `<div class="top-stock-item">
       <div class="top-stock-item__head"><span class="stock-link" onclick="jumpToStock('${jsq(r.ticker)}')"><strong>${esc(r.name)}</strong> <span style="color:var(--muted);font-size:.72rem">${esc(r.ticker)}</span></span>${r.surge ? '<span class="badge-surge">급등</span>' : ''}<span style="color:${chgColor(r.change_pct)};font-weight:700;margin-left:auto">${fmtPct(r.change_pct)}</span></div>
-      <div class="top-stock-item__body"><span>${tag}</span><span style="color:var(--muted)">${fmtWon(r.close)} · ${(r.ratio || 0).toFixed(1)}x</span></div></div>`;
+      <div class="top-stock-item__body"><span>${tag}</span><span style="color:var(--muted)">${fmtWon(r.close)} · ${vol}</span></div></div>`;
   }).join('') || '<p style="color:var(--muted);font-size:.8rem">종목 데이터 없음</p>';
-  if (phase.phase) document.getElementById('today-highlights-sub').textContent = `· ${phase.phase}`;
+  if (data.date) document.getElementById('today-highlights-sub').textContent = `${data.date} 기준`;
   document.getElementById('today-highlights').style.display = 'block';
+}
+
+// ── 정치 이슈 체크 (config/political_issues.yaml) ──
+const ISSUE_IMPACT = {positive: ['테마주 호재 가능', 'positive'], negative: ['테마주 악재 가능', 'negative'], watch: ['지켜볼 이슈', 'watch'], neutral: ['테마주 영향 제한적', 'neutral']};
+const fmtDot = d => (d || '').replace(/-/g, '.');
+function issueCardHtml(it) {
+  const [label, cls] = ISSUE_IMPACT[it.theme_impact] || ISSUE_IMPACT.neutral;
+  const people = (it.people || []).map(n => _allPoliticians.some(p => p.name === n)
+    ? `<span class="tag tag-pol" role="button" tabindex="0" onclick="jumpToCandidate('${jsq(n)}')" onkeydown="if(event.key==='Enter')this.click()">${esc(n)}</span>`
+    : `<span class="tag tag-static tag-muted">${esc(n)}</span>`).join('');
+  const tickers = (it.related_tickers || []).map(t => {
+    const sr = (DATA.screening_results || []).find(r => r.ticker === t) || {};
+    return `<span class="stock-link" onclick="jumpToStock('${jsq(t)}')">${esc(sr.name || t)}</span> <span class="${chgCls(sr.change_pct)}">${fmtPct(sr.change_pct)}</span>`;
+  }).join(' · ');
+  const src = (it.sources || []).filter(x => /^https?:\/\//.test(x.url || '')).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name || '출처')}</a>`).join('');
+  return `<article class="issue-card">
+    <div class="issue-meta"><span>${esc(fmtDot(it.date))}${it.updated && it.updated !== it.date ? ` · ${esc(fmtDot(it.updated))} 업데이트` : ''}</span><span class="issue-chip issue-chip--${cls}">${label}</span></div>
+    <h3 class="issue-title">${esc(it.title || '')}</h3>
+    ${it.status ? `<div class="issue-status">${esc(it.status)}</div>` : ''}
+    ${people ? `<div class="issue-people">${people}</div>` : ''}
+    <ul>${(it.summary || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="issue-impact issue-impact--${cls}"><b>테마주 영향</b>${esc(it.theme_impact_text || label)}${tickers ? `<div style="margin-top:4px">${tickers}</div>` : ''}</div>
+    ${src ? `<div class="issue-src"><span>출처</span>${src}</div>` : ''}
+  </article>`;
+}
+function renderIssues(issues) {
+  if (!issues || !issues.length) return;
+  document.getElementById('issues-list').innerHTML = issues.map(issueCardHtml).join('');
+  document.getElementById('issues-section').style.display = 'block';
 }
 
 // ── 정치인별 관련주 페이지 ──
@@ -1593,8 +1766,11 @@ function showPolDetail(name) {
   if (p.ai_suggestions && p.ai_suggestions.length) {
     html += `<h3 style="font-size:.95rem;margin:16px 0 8px;color:var(--accent)">AI 제안 관련주 (${p.ai_suggestions.length}종목)</h3>` + aiSuggestionTable(p.ai_suggestions);
   }
+  const issues = (DATA.political_issues || []).filter(it => (it.people || []).includes(name));
+  if (issues.length)
+    html += `<h3 style="font-size:.95rem;margin:16px 0 8px;color:var(--warn)">관련 정치 이슈</h3><div class="issue-grid">${issues.map(issueCardHtml).join('')}</div>`;
   if (!p.stocks.length && !(p.ai_suggestions && p.ai_suggestions.length))
-    html += '<p style="color:var(--muted);padding:20px 0;text-align:center">등록된 관련주가 없습니다.</p>';
+    html += '<p style="color:var(--muted);padding:20px 0;text-align:center">매핑된 상장 관련주가 없습니다.</p>';
   document.getElementById('pol-detail-content').innerHTML = html;
   section.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
@@ -2038,7 +2214,7 @@ function renderLocalCandidatesFull(candidates) {
     document.getElementById('tb-local').innerHTML = candidates.filter(c => (pF === 'all' || c.party === pF) && (rF === 'all' || c.region === rF))
       .sort((a, b) => (a.region || '').localeCompare(b.region || '', 'ko') || rank(a) - rank(b))
       .map((c, i) => `<tr><td>${i + 1}</td><td><strong>${esc(c.name)}</strong></td><td>${makePartyTag(c.party)}</td><td>${esc(c.region || '')}</td><td style="font-size:.85rem">${esc(c.role || '')}</td>
-        <td>${outcomeBadge(c.name) || '<span style="color:var(--muted);font-size:.75rem">미반영</span>'}</td>
+        <td>${outcomeBadge(c.name) || '<span style="color:var(--muted);font-size:.75rem">결과 미확인</span>'}</td>
         <td>${c.has_stocks ? `<span class="tag tag-pol" onclick="jumpToCandidate('${jsq(c.name)}')">관련주 보기</span>` : '<span style="color:var(--muted);font-size:.75rem">-</span>'}</td></tr>`).join('');
   };
   renderList();

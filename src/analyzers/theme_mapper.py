@@ -103,6 +103,7 @@ class ThemeMapper:
                     "role": cand.get("role", cand.get("position", "")),
                     "region": cand.get("region", ""),
                     "election": "2026지방선거",
+                    "outcome": cand.get("outcome", ""),
                     "related_stocks": [],
                     "keywords": [cand["name"]],
                 })
