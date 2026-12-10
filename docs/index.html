@@ -206,9 +206,49 @@
     .hero-tips{list-style:none;counter-reset:tip;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;}
     .hero-tip{counter-increment:tip;position:relative;background:rgba(0,0,0,.16);border-radius:var(--radius-sm);padding:8px 10px 8px 34px;font-size:.84rem;line-height:1.5;}
     .hero-tip::before{content:counter(tip);position:absolute;left:10px;top:9px;width:17px;height:17px;border-radius:50%;background:rgba(78,150,230,.2);color:var(--accent);font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
-    .election-mini{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.84rem;border-top:1px solid var(--border);margin-top:14px;padding-top:12px;}
-    .election-mini .seats{font-weight:700;}
-    .election-mini .mini-sep{color:var(--border);}
+    /* 다가오는 선거 — 대시보드 타임라인 · 이슈 목록 */
+    .elec-line{list-style:none;display:flex;margin:2px 0 14px;padding:0;overflow-x:auto;}
+    .elec-line li{flex:1 1 0;min-width:128px;position:relative;padding-top:20px;}
+    .elec-line li::before{content:'';position:absolute;top:7px;left:0;right:0;height:2px;background:var(--border);}
+    .elec-line li:last-child::before{right:auto;width:14px;}
+    .elec-line li::after{content:'';position:absolute;top:2px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-sizing:border-box;}
+    .elec-line li.next::after{background:var(--accent);box-shadow:0 0 0 4px rgba(78,150,230,.18);}
+    .el-btn{background:none;border:none;color:inherit;text-align:left;padding:0 10px 0 0;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:1px;}
+    .el-btn:hover .el-name{color:var(--accent);}
+    .el-d{font-size:1.1rem;font-weight:800;color:var(--accent);line-height:1.2;}
+    .el-name{font-size:.84rem;font-weight:700;}
+    .el-date,.el-cnt{font-size:.72rem;color:var(--muted);}
+    .issue-rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:8px;}
+    .issue-row{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;cursor:pointer;transition:border-color .15s;}
+    .issue-row:hover,.issue-row:focus-visible{border-color:var(--accent);}
+    .ir-top{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;}
+    .ir-top .issue-chip{margin-left:auto;}
+    .ir-cat{font-size:.72rem;color:var(--muted);}
+    .ir-title{font-size:.9rem;font-weight:700;margin:5px 0 2px;line-height:1.4;}
+    .ir-status{font-size:.76rem;color:var(--muted);line-height:1.5;}
+    .elec-tag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(78,150,230,.13);color:var(--accent);white-space:nowrap;}
+    .elec-tag--politics{background:rgba(135,147,168,.14);color:var(--muted);}
+    .issue-more{margin-top:8px;}
+    /* 선거 이슈 페이지 — 선거 일정 카드 */
+    .h-sub{font-size:.75rem;font-weight:400;color:var(--muted);margin-left:6px;}
+    .elec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+    .elec-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:6px;}
+    .elec-card.next{border-top:3px solid var(--accent);}
+    .ec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+    .ec-name{font-weight:700;font-size:.95rem;line-height:1.35;}
+    .ec-d{font-size:1.45rem;font-weight:800;color:var(--accent);line-height:1;white-space:nowrap;}
+    .ec-date{font-size:.78rem;color:var(--muted);}
+    .ec-scope{font-size:.8rem;}
+    .elec-card ul{margin:2px 0 4px 18px;font-size:.8rem;line-height:1.55;}
+    .ec-note{font-size:.7rem;color:var(--muted);}
+    .elec-card .btn-link{margin-top:auto;align-self:flex-start;}
+    .issue-card.flash{animation:cardflash 2.2s ease-out;}
+    @keyframes cardflash{0%,40%{border-color:var(--accent);box-shadow:0 0 0 3px rgba(78,150,230,.25)}100%{box-shadow:none}}
+    /* 지난 기록 (접힘) */
+    .archive{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;margin:24px 0;}
+    .archive > summary{cursor:pointer;font-weight:700;font-size:1rem;}
+    .archive > summary small{font-weight:400;color:var(--muted);font-size:.78rem;margin-left:6px;}
+    .archive section{margin:16px 0 4px;}
     /* 테마 보드 */
     .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
     .theme-tile{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;cursor:pointer;transition:transform .12s,border-color .15s;text-align:left;color:var(--text);font:inherit;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;}
@@ -359,7 +399,8 @@
       .site-head{align-items:flex-start;}
       .head-meta{text-align:left;}
       .hero-title{font-size:1.25rem;}
-      .issue-grid,.two-col{grid-template-columns:1fr;}
+      .issue-grid,.two-col,.issue-rows{grid-template-columns:1fr;}
+      .elec-line li{min-width:112px;}
       .chg-bar{width:36px;}
       .market-sentence{font-size:.92rem;}
       .metrics .metric-card:last-child:nth-child(odd){grid-column:1 / -1;}
@@ -449,7 +490,14 @@
         <div class="hero-tips-label">이 국면에서 볼 것</div>
         <ol class="hero-tips" id="hero-tips"></ol>
       </div>
-      <div class="election-mini" id="election-mini" style="display:none"></div>
+    </section>
+
+    <!-- 2. 다가오는 선거 · 이슈 -->
+    <section class="dash-step" id="issues-section" data-toc="선거 이슈" style="display:none">
+      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>다가오는 선거 · 이슈 <small>앞으로의 선거 일정과 테마주에 영향을 줄 만한 쟁점</small></h2>
+      <ol class="elec-line" id="elec-line" aria-label="다가오는 선거 일정"></ol>
+      <ul class="issue-rows" id="issues-list"></ul>
+      <button type="button" class="btn-link issue-more" onclick="openIssues()">이슈 카드 전체 보기 (요약·해명·출처) →</button>
     </section>
 
     <details class="guide" id="dash-guide">
@@ -457,9 +505,10 @@
       <div class="guide-body">
         <ol class="guide-steps">
           <li><b>지금 국면</b> — 선거 사이클상 현재 위치입니다. 국면마다 테마주가 반복해 온 패턴(급등 → 과열 → 청산 → 선별)이 다릅니다.</li>
+          <li><b>다가오는 선거 · 이슈</b> — 재보선·총선·대선까지 남은 일정과 선거 쟁점(선거제, 개헌, 재판, 인사청문 등)을 테마주 영향과 함께 정리합니다.</li>
           <li><b>오늘 시장</b> — 추적 종목 전체가 오늘 얼마나 오르고 내렸는지 한 줄로 요약합니다.</li>
           <li><b>테마별 흐름</b> — 어떤 테마가 강하고 약한지 색으로 보여줍니다. 타일을 누르면 아래 전체 표가 그 테마로 걸러집니다.</li>
-          <li><b>많이 움직인 곳 · 정치 이슈</b> — 크게 움직인 종목·정치인과, 테마주에 영향을 줄 만한 정치 뉴스를 점검합니다.</li>
+          <li><b>많이 움직인 곳</b> — 오늘 크게 움직인 종목과 정치인 관련주를 모아 봅니다.</li>
           <li><b>전체 종목 표</b> — 모든 추적 종목입니다. 종목명이나 태그를 누르면 왜 테마주로 묶였는지 볼 수 있습니다.</li>
         </ol>
         <dl>
@@ -473,7 +522,7 @@
       </div>
     </details>
 
-    <!-- 2. 오늘 시장 한눈에 -->
+    <!-- 3. 오늘 시장 한눈에 -->
     <section class="dash-step" id="market-section" data-toc="오늘 시장">
       <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>오늘 시장 한눈에 <small id="market-meta"></small></h2>
       <div class="market-card">
@@ -484,7 +533,7 @@
       <div class="metrics" id="dash-metrics"></div>
     </section>
 
-    <!-- 3. 테마별 흐름 -->
+    <!-- 4. 테마별 흐름 -->
     <section class="dash-step" id="theme-board-section" data-toc="테마 흐름" style="display:none">
       <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>테마별 흐름</h2>
       <p class="section-desc">테마에 속한 종목들의 평균 등락률 · 강한 순서로 정렬 · 타일을 누르면 전체 표가 그 테마로 걸러집니다</p>
@@ -495,7 +544,7 @@
       <div class="theme-grid" id="theme-grid"></div>
     </section>
 
-    <!-- 4. 오늘 많이 움직인 곳 -->
+    <!-- 5. 오늘 많이 움직인 곳 -->
     <section class="dash-step" id="today-highlights" data-toc="주목" style="display:none;">
       <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>오늘 많이 움직인 곳 <small id="today-highlights-sub"></small></h2>
       <div class="two-col">
@@ -510,11 +559,6 @@
       </div>
     </section>
 
-    <!-- 5. 정치 이슈 체크 -->
-    <section class="dash-step" id="issues-section" data-toc="정치 이슈" style="display:none">
-      <h2 class="step-title"><span class="step-num" aria-hidden="true"></span>정치 이슈 체크 <small>뉴스가 테마주에 영향을 주는지 점검</small></h2>
-      <div class="issue-grid" id="issues-list"></div>
-    </section>
 
     <!-- 6. AI 요약 · 복합 스코어 -->
     <section class="dash-step" id="dash-summary" data-toc="AI 요약" style="display:none;">
@@ -609,7 +653,7 @@
 
     </div><!-- /page-candidates -->
 
-    <!-- ==================== 페이지 3: 선거 결과 · 여론 · 예측 ==================== -->
+    <!-- ==================== 페이지 3: 다가오는 선거 · 이슈 · 여론 · 예측 ==================== -->
     <div class="page" id="page-polls" role="tabpanel">
     <div class="page-head">
       <h2 id="polls-page-title">여론조사 · 선거예측</h2>
@@ -621,18 +665,18 @@
       <div class="notice" id="polls-inactive-text"></div>
     </section>
 
-    <!-- 선거 결과 & 차기 전망 (선거 이후 국면) -->
-    <section id="election-result-section" style="display:none">
-      <h2 id="election-result-title">선거 결과 &amp; 차기 전망</h2>
-      <div id="election-result-body"></div>
+    <!-- 다가오는 선거 일정 -->
+    <section id="upcoming-section" style="display:none">
+      <h2>선거 일정 <small class="h-sub">테마주 사이클의 기준점</small></h2>
+      <div class="elec-grid" id="elec-grid"></div>
     </section>
 
-    <!-- 선거 결과 → 관련주 영향 -->
-    <section id="outcome-section" style="display:none">
-      <h2>당선·낙선 결과별 관련주 오늘 흐름</h2>
-      <p class="section-desc">확정된 선거 결과 기준 분류 · 당선자 관련주는 공약이 예산·사업으로 이어지는지, 낙선자 관련주는 재료 소멸 이후 변동성을 확인하세요</p>
-      <div class="metrics" id="outcome-metrics" style="margin-bottom:12px;"></div>
-      <div class="consultant-grid" id="outcome-grid"></div>
+    <!-- 선거별 이슈 트래커 -->
+    <section id="issue-tracker-section" style="display:none">
+      <h2>선거별 이슈 트래커</h2>
+      <p class="section-desc">언론 보도 기준 수동 정리 · 의혹·고발은 확정 사실이 아니며 당사자 해명을 함께 적습니다 · 관련 종목은 매핑 DB 근거가 있을 때만 표시</p>
+      <div class="chips" id="issue-filter" role="group" aria-label="선거별 이슈 필터"></div>
+      <div class="issue-grid" id="issue-tracker"></div>
     </section>
 
     <section id="polls-empty-msg">
@@ -763,11 +807,6 @@
       <p>Gemini AI 기반 일일 리포트 및 신규 관련주 자동 제안 (AI 생성 내용은 사실과 다를 수 있습니다)</p>
     </div>
 
-    <section id="post-election-section" style="display:none">
-      <h2>선거 종료 후 AI 종합 리뷰 — 결과 회고 &amp; 차기 전망</h2>
-      <div class="profile-card md" id="post-election-review" style="border-left:3px solid var(--accent);"></div>
-    </section>
-
     <section id="ai-report-section" style="display:none">
       <h2>AI 일일 분석 리포트</h2>
       <div class="profile-card md" id="ai-report"></div>
@@ -778,6 +817,11 @@
       <p class="section-desc">AI 자동 분석 기반 참고 자료입니다. 종목코드는 KRX와 대조합니다 — <span style="color:var(--ok)">✓</span> 종목명 일치 · <span style="color:var(--muted)">종목명 상이</span> 사명 변경·약칭이거나 잘못된 코드일 수 있어 KRX 종목명 확인 필요 · <span style="color:var(--warn)">⚠ KRX에 없는 코드</span> 잘못된 코드</p>
       <div id="ai-suggestions"></div>
     </section>
+
+    <details class="archive" id="post-election-section" style="display:none">
+      <summary>지난 선거 AI 회고 <small>2026 지방선거 결과 · 예측 복기</small></summary>
+      <div class="profile-card md" id="post-election-review" style="border-left:3px solid var(--accent);margin-top:10px"></div>
+    </details>
 
     <section id="ai-empty-msg">
       <div style="text-align:center;padding:60px 20px;color:var(--muted);">
@@ -792,13 +836,28 @@
     <div class="page" id="page-reference" role="tabpanel">
     <div class="page-head">
       <h2>참고 데이터</h2>
-      <p>테마주 시즌 타임라인, 22대 국회의원 현황, 2026 지방선거 후보·결과</p>
+      <p>테마주 시즌 타임라인, 지난 선거 기록(2026 지방선거 결과), 22대 국회의원 현황, 2026 지방선거 후보 명단</p>
     </div>
 
     <section>
       <h2>테마주 시즌 타임라인</h2>
       <div class="timeline" id="timeline"></div>
     </section>
+
+    <!-- 지난 선거 기록 (결과 · 결과별 관련주) — 기본 접힘 -->
+    <details class="archive" id="past-election" style="display:none">
+      <summary><span id="past-election-title">지난 선거 기록</span> <small>결과 · 당선·낙선 결과별 관련주</small></summary>
+      <section id="election-result-section" style="display:none">
+        <h2 id="election-result-title">선거 결과</h2>
+        <div id="election-result-body"></div>
+      </section>
+      <section id="outcome-section" style="display:none">
+        <h2>당선·낙선 결과별 관련주 오늘 흐름</h2>
+        <p class="section-desc">확정된 선거 결과 기준 분류 · 당선자는 현직 단체장으로 공약의 예산·사업화 여부를, 낙선자 관련주는 재료 소멸 이후 변동성을 확인하세요</p>
+        <div class="metrics" id="outcome-metrics" style="margin-bottom:12px;"></div>
+        <div class="consultant-grid" id="outcome-grid"></div>
+      </section>
+    </details>
 
     <section id="assembly-section" style="display:none">
       <h2>22대 국회의원 현황 (<span id="assembly-total">0</span>명)</h2>
@@ -885,8 +944,8 @@ const PHASE_TIPS = {
     '인물 관련주와 정책 수혜주를 구분해서 보세요.'],
   '정책 테마 선별 국면':[
     '인물 관련주보다 국정과제(AI·재생에너지·조선·자본시장) 정책 테마의 흐름을 먼저 보세요.',
-    '당선자 관련주는 공약이 실제 예산·사업 발표로 이어질 때만 재평가되는 경향이 있습니다.',
-    '낙선·경선 탈락 인물의 관련주는 재료가 소멸된 상태 — 단기 반등에도 변동성이 큽니다.'],
+    '다가오는 재보선·총선 이슈는 일정과 후보가 확정될 때 재료가 됩니다 — 아래 「다가오는 선거 · 이슈」에서 확인하세요.',
+    '현직 단체장 관련주는 공약이 실제 예산·사업 발표로 이어질 때만 재평가되는 경향이 있습니다.'],
   '차기 총선 사이클 진입':[
     '총선 공천·인물 거론 뉴스와 함께 새로운 인물 테마주가 형성되기 시작합니다.',
     '초기 급등주는 실적과 무관한 경우가 많아 변동성이 매우 큽니다.',
@@ -1098,7 +1157,7 @@ function render(data) {
 
   run(() => renderHeader(data), 'Header');
   run(() => renderHero(data), 'Hero');
-  run(() => renderElectionMini(data), 'ElectionMini');
+  run(() => renderUpcoming(data), 'Upcoming');
   run(() => renderMarket(data, results), 'Market');
   run(() => renderThemeBoard(results), 'ThemeBoard');
   run(() => renderTodayHighlights(data), 'TodayHighlights');
@@ -1107,9 +1166,9 @@ function render(data) {
   run(() => initChartDetails(), 'Chart');
   run(() => renderHotPoliticians(data.candidate_stocks || {}, data.candidate_market_summary || {}), 'HotPoliticians');
   run(() => initPolSearch(data), 'PolSearch');
-  run(() => renderIssues(data.political_issues), 'Issues');
   run(() => buildDashToc(), 'Toc');
   run(() => renderPollsPage(data), 'PollsPage');
+  run(() => renderPastElection(data), 'PastElection');
   run(() => renderStockPredictions(data.stock_predictions), 'StockPredictions');
   run(() => renderAccuracy(data.prediction_accuracy), 'Accuracy');
   run(() => renderCalibration(data.calibration), 'Calibration');
@@ -1127,7 +1186,8 @@ function render(data) {
   document.getElementById('nav-b-cand').textContent = Object.keys(data.candidate_stocks || {}).length ? Object.keys(data.candidate_stocks).length + '명' : '';
   const pollCount = (data.poll_signals?.signals || []).length;
   const predCount = Object.keys(data.election_predictions?.regions || {}).length;
-  document.getElementById('nav-b-poll').textContent = POLLS_INACTIVE ? '결과' : pollCount ? pollCount + '시그널' : predCount ? predCount + '지역' : '';
+  const issueCount = (data.political_issues || []).length;
+  document.getElementById('nav-b-poll').textContent = POLLS_INACTIVE ? (issueCount ? issueCount + '건' : '') : pollCount ? pollCount + '시그널' : predCount ? predCount + '지역' : '';
   setTimeout(checkTableScroll, 300);
 }
 
@@ -1167,13 +1227,18 @@ function renderHero(data) {
   const sig = document.getElementById('hero-signal');
   if (phase.signal) sig.textContent = `국면 시그널: ${phase.signal}`; else sig.style.display = 'none';
 
+  // D-day: 가장 가까운 선거 + 테마주 사이클 기준 선거(국면 계산 대상) — 지난 선거 D+ 표시는 하지 않음
+  const ddBox = (d, label, strong) => `<div class="dday-box"><div class="big"${strong ? ' style="color:var(--accent)"' : ''}>D-${d ?? '?'}</div><div class="lbl">${label}</div></div>`;
+  const ups = data.upcoming_elections || [];
   const dd = [];
-  if (phase.election_name) {
-    const dateTxt = phase.election_date ? ` (${phase.election_date.replace(/-/g, '.')})` : '';
-    dd.push(`<div class="dday-box"><div class="big" style="color:var(--accent)">D-${phase.days_until_election ?? '?'}</div><div class="lbl">차기 ${esc(phase.election_name)}${esc(dateTxt)}</div></div>`);
+  if (ups.length) {
+    const near = ups[0];
+    dd.push(ddBox(near.days_until, `${esc(near.name)} (${esc(fmtDot(near.date))})`, true));
+    if (phase.election_date && phase.election_date !== near.date)
+      dd.push(ddBox(phase.days_until_election, `${esc(phase.election_name)} · 테마주 사이클 기준`, false));
+  } else if (phase.election_name) {
+    dd.push(ddBox(phase.days_until_election, `차기 ${esc(phase.election_name)}${phase.election_date ? ` (${esc(fmtDot(phase.election_date))})` : ''}`, true));
   }
-  if (phase.is_post_election && phase.last_election_name)
-    dd.push(`<div class="dday-box"><div class="big">D+${phase.days_since_last ?? '?'}</div><div class="lbl">${esc(phase.last_election_name)} 이후</div></div>`);
   document.getElementById('hero-dday').innerHTML = dd.join('');
 
   const curIdx = TIMELINE.findIndex(t => t.phase === phase.phase);
@@ -1187,23 +1252,6 @@ function renderHero(data) {
   }
   const tips = PHASE_TIPS[phase.phase] || (phase.pattern ? [phase.pattern] : []);
   document.getElementById('hero-tips').innerHTML = tips.map(t => `<li class="hero-tip">${esc(t)}</li>`).join('');
-}
-
-// ── 지난 선거 결과 한 줄 요약 (대시보드) ──
-function renderElectionMini(data) {
-  const er = data.election_result, phase = data.election_phase || {};
-  if (!er || !er.result || !phase.is_post_election) return;
-  const bp = er.result.metro_by_party || {};
-  const el = document.getElementById('election-mini');
-  const g = outcomeStockGroups(data);
-  const avgOf = arr => { const v = arr.map(s => s.change_pct).filter(x => num(x) != null); return v.length ? mean(v) : null; };
-  const aw = avgOf(g.win), al = avgOf(g.lose);
-  const today = (aw != null || al != null) ? `<span class="mini-sep">|</span><span>오늘 당선자 관련주 <strong style="color:${chgColor(aw)}">${aw == null ? '-' : fmtPct(aw)}</strong> · 낙선·탈락자 관련주 <strong style="color:${chgColor(al)}">${al == null ? '-' : fmtPct(al)}</strong></span>` : '';
-  el.innerHTML = `<span>🗳️ 지난 선거 <strong>${esc(er.name || '')}</strong></span>
-    <span class="seats">${esc(er.result.verdict || '')}</span>
-    <span style="color:var(--muted)">광역단체장 <span style="color:var(--dem)">민주 ${bp['더불어민주당'] ?? '-'}</span> : <span style="color:var(--ppp)">국힘 ${bp['국민의힘'] ?? '-'}</span> · 투표율 ${er.result.turnout_pct ?? '-'}%</span>${today}
-    <button class="btn-link" onclick="goToPage('page-polls')">결과별 관련주 보기 →</button>`;
-  el.style.display = 'flex';
 }
 
 function renderMarket(data, results) {
@@ -1311,7 +1359,7 @@ const QUICK_FILTERS = {
   all: {label: '전체', fn: () => true},
   theme: {label: '정책 테마', fn: r => (r.tags || []).some(t => t.endsWith('테마'))},
   pol: {label: '정치인 관련주', fn: r => (r.tags || []).some(t => t.endsWith('관련주'))},
-  winner: {label: '당선자 관련주', fn: r => (r.reasons || []).some(x => OUTCOMES[x.name] === '당선')},
+  winner: {label: '현직 단체장 관련주', fn: r => (r.reasons || []).some(x => OUTCOMES[x.name] === '당선')},
   surge: {label: '거래량 급등', fn: r => r.surge},
   rise: {label: '상승', fn: r => r.change_pct > 0},
   fall: {label: '하락', fn: r => r.change_pct < 0},
@@ -1613,9 +1661,16 @@ function renderTodayHighlights(data) {
   document.getElementById('today-highlights').style.display = 'block';
 }
 
-// ── 정치 이슈 체크 (config/political_issues.yaml) ──
+// ── 다가오는 선거 · 이슈 (config/election_calendar.yaml upcoming_schedule + config/political_issues.yaml) ──
 const ISSUE_IMPACT = {positive: ['테마주 호재 가능', 'positive'], negative: ['테마주 악재 가능', 'negative'], watch: ['지켜볼 이슈', 'watch'], neutral: ['테마주 영향 제한적', 'neutral']};
 const fmtDot = d => (d || '').replace(/-/g, '.');
+let issueFilter = 'all';
+function elecLabel(key) {
+  if (!key || key === 'politics') return '정국 일반';
+  const e = ((DATA && DATA.upcoming_elections) || []).find(x => x.key === key);
+  return e ? `${(e.date || '').slice(0, 4)} ${e.short || e.name}` : key;
+}
+const elecTag = key => `<span class="elec-tag${!key || key === 'politics' ? ' elec-tag--politics' : ''}">${esc(elecLabel(key))}</span>`;
 function issueCardHtml(it) {
   const [label, cls] = ISSUE_IMPACT[it.theme_impact] || ISSUE_IMPACT.neutral;
   const people = (it.people || []).map(n => _allPoliticians.some(p => p.name === n)
@@ -1626,8 +1681,8 @@ function issueCardHtml(it) {
     return `<span class="stock-link" onclick="jumpToStock('${jsq(t)}')">${esc(sr.name || t)}</span> <span class="${chgCls(sr.change_pct)}">${fmtPct(sr.change_pct)}</span>`;
   }).join(' · ');
   const src = (it.sources || []).filter(x => /^https?:\/\//.test(x.url || '')).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name || '출처')}</a>`).join('');
-  return `<article class="issue-card">
-    <div class="issue-meta"><span>${esc(fmtDot(it.date))}${it.updated && it.updated !== it.date ? ` · ${esc(fmtDot(it.updated))} 업데이트` : ''}</span><span class="issue-chip issue-chip--${cls}">${label}</span></div>
+  return `<article class="issue-card" data-issue="${esc(it.id || '')}">
+    <div class="issue-meta"><span>${elecTag(it.election)} ${it.category ? `<span class="ir-cat">${esc(it.category)}</span> · ` : ''}<span title="최초 ${esc(fmtDot(it.date))}">${esc(fmtDot(it.updated || it.date))} 기준</span></span><span class="issue-chip issue-chip--${cls}">${label}</span></div>
     <h3 class="issue-title">${esc(it.title || '')}</h3>
     ${it.status ? `<div class="issue-status">${esc(it.status)}</div>` : ''}
     ${people ? `<div class="issue-people">${people}</div>` : ''}
@@ -1636,10 +1691,68 @@ function issueCardHtml(it) {
     ${src ? `<div class="issue-src"><span>출처</span>${src}</div>` : ''}
   </article>`;
 }
-function renderIssues(issues) {
-  if (!issues || !issues.length) return;
-  document.getElementById('issues-list').innerHTML = issues.map(issueCardHtml).join('');
-  document.getElementById('issues-section').style.display = 'block';
+// 대시보드: 일정 타임라인 + 이슈 한 줄 목록 / 선거 이슈 페이지: 일정 카드 + 이슈 트래커
+function renderUpcoming(data) {
+  const ups = data.upcoming_elections || [], issues = data.political_issues || [];
+  // 다가오는 선거 순서(가까운 선거 먼저) → 정국 일반은 맨 뒤, 같은 선거 안에서는 최근 업데이트 순
+  const rank = k => { const i = ups.findIndex(e => e.key === k); return i < 0 ? ups.length : i; };
+  const upd = it => String(it.updated || it.date || '');
+  issues.sort((a, b) => rank(a.election || 'politics') - rank(b.election || 'politics') || upd(b).localeCompare(upd(a)));
+  const countOf = key => issues.filter(i => (i.election || 'politics') === key).length;
+  if (ups.length) {
+    document.getElementById('elec-line').innerHTML = ups.map((e, i) => `<li class="${i === 0 ? 'next' : ''}">
+      <button type="button" class="el-btn" onclick="openIssues('${jsq(e.key)}')" title="${esc(e.scope || '')}">
+        <span class="el-d">D-${e.days_until}</span><span class="el-name">${esc(e.name)}</span>
+        <span class="el-date">${esc(fmtDot(e.date))}${e.date_note ? ' (예정)' : ''}</span>
+        <span class="el-cnt">${countOf(e.key) ? `이슈 ${countOf(e.key)}건` : '이슈 없음'}</span>
+      </button></li>`).join('');
+    document.getElementById('elec-grid').innerHTML = ups.map((e, i) => `<article class="elec-card${i === 0 ? ' next' : ''}">
+      <div class="ec-head"><div><div class="ec-name">${esc(e.name)}</div><div class="ec-date">${esc(fmtDot(e.date))}${e.date_note ? ' (예정)' : ''}</div></div><div class="ec-d">D-${e.days_until}</div></div>
+      ${e.scope ? `<div class="ec-scope">${esc(e.scope)}</div>` : ''}
+      ${(e.watch || []).length ? `<ul>${e.watch.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+      ${e.date_note ? `<div class="ec-note">※ ${esc(e.date_note)}</div>` : ''}
+      ${countOf(e.key) ? `<button type="button" class="btn-link" onclick="openIssues('${jsq(e.key)}')">관련 이슈 ${countOf(e.key)}건 보기 ↓</button>` : ''}
+    </article>`).join('');
+    document.getElementById('upcoming-section').style.display = 'block';
+  } else {
+    document.getElementById('elec-line').style.display = 'none';
+  }
+  if (issues.length) {
+    document.getElementById('issues-list').innerHTML = issues.map(it => {
+      const [label, cls] = ISSUE_IMPACT[it.theme_impact] || ISSUE_IMPACT.neutral;
+      return `<li class="issue-row" role="button" tabindex="0" onclick="openIssues('${jsq(it.election || 'politics')}','${jsq(it.id || '')}')" onkeydown="if(event.key==='Enter')this.click()">
+        <div class="ir-top">${elecTag(it.election)}${it.category ? `<span class="ir-cat">${esc(it.category)}</span>` : ''}<span class="issue-chip issue-chip--${cls}">${label}</span></div>
+        <div class="ir-title">${esc(it.title || '')}</div>
+        ${it.status ? `<div class="ir-status">${esc(it.status)}</div>` : ''}
+      </li>`;
+    }).join('');
+    renderIssueTracker();
+    document.getElementById('issue-tracker-section').style.display = 'block';
+  } else {
+    document.querySelector('#issues-section .issue-more').style.display = 'none';
+  }
+  if (ups.length || issues.length) document.getElementById('issues-section').style.display = 'block';
+}
+function renderIssueTracker() {
+  const issues = DATA.political_issues || [];
+  const keys = [...(DATA.upcoming_elections || []).map(e => e.key), 'politics'].filter(k => issues.some(i => (i.election || 'politics') === k));
+  if (issueFilter !== 'all' && !keys.includes(issueFilter)) issueFilter = 'all';
+  document.getElementById('issue-filter').innerHTML = [['all', '전체', issues.length], ...keys.map(k => [k, elecLabel(k), issues.filter(i => (i.election || 'politics') === k).length])]
+    .map(([k, l, n]) => `<button type="button" class="chip${issueFilter === k ? ' active' : ''}" aria-pressed="${issueFilter === k}" onclick="issueFilter='${jsq(k)}';renderIssueTracker()">${esc(l)}<span class="cnt">${n}</span></button>`).join('');
+  const shown = issueFilter === 'all' ? issues : issues.filter(i => (i.election || 'politics') === issueFilter);
+  document.getElementById('issue-tracker').innerHTML = shown.map(issueCardHtml).join('');
+}
+function openIssues(key, id) {
+  if (!DATA) return;
+  issueFilter = key && (DATA.political_issues || []).some(i => (i.election || 'politics') === key) ? key : 'all';
+  renderIssueTracker();
+  goToPage('page-polls', {scroll: false});
+  const card = id && [...document.querySelectorAll('#issue-tracker .issue-card')].find(c => c.dataset.issue === id);
+  const target = card || document.getElementById('issue-tracker-section');
+  setTimeout(() => {
+    target.scrollIntoView({behavior: 'smooth', block: card ? 'center' : 'start'});
+    if (card) { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+  }, 60);
 }
 
 // ── 정치인별 관련주 페이지 ──
@@ -1808,19 +1921,17 @@ function outcomeStockGroups(data) {
 function renderPollsPage(data) {
   const phase = data.election_phase || {};
   if (POLLS_INACTIVE) {
-    document.getElementById('nav-poll-label').textContent = '선거 결과';
-    document.getElementById('polls-page-title').textContent = '선거 결과 · 관련주 영향';
-    document.getElementById('polls-page-desc').textContent = '확정된 지방선거 결과 기준 관련주 분류, 테마주 복합 스코어, 예측 적중률';
+    document.getElementById('nav-poll-label').textContent = '선거 이슈';
+    document.getElementById('polls-page-title').textContent = '다가오는 선거 · 이슈';
+    document.getElementById('polls-page-desc').textContent = '재보선·총선·대선까지 남은 일정과 선거별 쟁점, 테마주 영향 점검';
     document.getElementById('polls-empty-msg').style.display = 'none';
     const n = document.getElementById('polls-inactive-notice');
-    const nextDate = phase.election_date ? ` (${phase.election_date.replace(/-/g, '.')})` : '';
-    document.getElementById('polls-inactive-text').innerHTML = `🗳️ <strong>${esc(phase.last_election_name || '지난 선거')}</strong>가 종료되어 후보별 여론조사 시그널과 당선예측은 잠시 멈췄습니다. 선거가 끝난 뒤의 '당선확률'은 의미가 없기 때문에, 대신 <strong>실제 당선·낙선 결과</strong>로 관련주를 분류합니다.<br><span style="color:var(--muted)">차기 ${esc(phase.election_name || '선거')}${esc(nextDate)} 후보 구도가 형성되면 여론조사 분석이 다시 활성화됩니다.</span>`;
+    const nextDate = phase.election_date ? ` (${fmtDot(phase.election_date)})` : '';
+    const archive = data.election_result ? ` 지난 선거 결과와 결과별 관련주는 <button type="button" class="btn-link" onclick="openPastElection()">참고 데이터 › 지난 선거 기록</button>으로 옮겼습니다.` : '';
+    document.getElementById('polls-inactive-text').innerHTML = `🗳️ 후보별 여론조사 시그널과 당선예측은 지방선거 후보 기준 모델이라 지금은 쉬고 있습니다. <strong>${esc(phase.election_name || '차기 선거')}${esc(nextDate)}</strong> 공천 구도가 잡히면 다시 켜집니다.${archive}`;
     n.style.display = 'block';
-    renderElectionResult(data);
-    renderOutcomes(data);
     return;
   }
-  renderElectionResult(data);
   renderPollSignals(data.poll_signals);
   renderPredictions(data.election_predictions, data.stock_impacts);
 }
@@ -1828,6 +1939,7 @@ function renderOutcomes(data) {
   const cands = outcomeCandidates(data);
   if (!cands.length) return;
   document.getElementById('outcome-section').style.display = 'block';
+  showPastArchive((data.election_result || {}).name);
   const g = outcomeStockGroups(data);
   const avgOf = arr => { const v = arr.map(s => s.change_pct).filter(x => num(x) != null); return v.length ? mean(v) : null; };
   const aw = avgOf(g.win), al = avgOf(g.lose);
@@ -1850,9 +1962,25 @@ function renderOutcomes(data) {
   }).join('');
 }
 
+// ── 지난 선거 기록 (참고 데이터 › 접힘) ──
+function renderPastElection(data) {
+  renderElectionResult(data);
+  renderOutcomes(data);
+}
+function showPastArchive(name) {
+  const box = document.getElementById('past-election');
+  if (name) document.getElementById('past-election-title').textContent = `지난 선거 기록 — ${name}`;
+  box.style.display = 'block';
+}
+function openPastElection() {
+  goToPage('page-reference', {scroll: false});
+  const box = document.getElementById('past-election');
+  box.open = true;
+  setTimeout(() => box.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
+}
 function renderElectionResult(data) {
-  const er = data.election_result, phase = data.election_phase || {};
-  if (!er || !er.result || !phase.is_post_election) return;
+  const er = data.election_result;
+  if (!er || !er.result) return;
   const res = er.result;
   const byParty = res.metro_by_party || {};
   const dem = byParty['더불어민주당'] ?? 0, ppp = byParty['국민의힘'] ?? 0;
@@ -1860,13 +1988,12 @@ function renderElectionResult(data) {
   const races = (res.key_races || []).map(r => `<tr><td>${esc(r.region || '')}</td><td><strong>${esc(r.winner || '')}</strong>${r.tracked_candidate ? ' <span class="tag tag-static tag-pol">추적</span>' : ''}</td>
     <td><span style="color:${partyColor(r.party)};font-weight:600">${esc(r.party || '')}</span></td>
     <td class="num">${r.vote_pct ? r.vote_pct.toFixed(2) + '%' : '-'}</td><td style="color:var(--muted);font-size:.8rem;white-space:normal">${esc(r.note || '')}</td></tr>`).join('');
-  document.getElementById('election-result-title').textContent = `${er.name || '지난 선거'} 결과 & 차기 전망 (D+${er.days_since ?? '?'})`;
+  document.getElementById('election-result-title').textContent = `${er.name || '지난 선거'} 결과${er.date ? ` (${fmtDot(er.date)})` : ''}`;
   document.getElementById('election-result-body').innerHTML = `
     <div class="metrics" style="margin-bottom:12px">
       <div class="metric-card"><div class="value" style="font-size:1.05rem">${esc(res.verdict || '-')}</div><div class="label">결과</div></div>
       <div class="metric-card"><div class="value">${res.turnout_pct ?? '-'}%</div><div class="label">투표율</div></div>
       <div class="metric-card"><div class="value"><span style="color:var(--dem)">${dem}</span> : <span style="color:var(--ppp)">${ppp}</span></div><div class="label">광역단체장 (민주:국힘)</div></div>
-      <div class="metric-card"><div class="value" style="color:var(--accent)">D-${phase.days_until_election ?? '?'}</div><div class="label">차기 ${esc(phase.election_name || '선거')}</div></div>
     </div>
     <div class="battle-bar" style="margin-bottom:14px" role="img" aria-label="광역단체장 민주 ${dem}석, 국힘 ${ppp}석">
       <div class="seg" style="width:${demW}%;background:var(--dem)"></div><div class="seg" style="width:${100 - demW}%;background:var(--ppp)"></div>
@@ -1874,12 +2001,9 @@ function renderElectionResult(data) {
     ${er.significance ? `<p style="font-size:.88rem;margin-bottom:8px"><strong>${esc(er.significance)}</strong></p>` : ''}
     <div class="profile-card"><div style="font-size:.875rem;line-height:1.7">${esc((res.assessment || '').trim())}</div></div>
     <div class="table-wrap" style="margin-bottom:12px"><table><thead><tr><th>지역</th><th>당선자</th><th>정당</th><th class="num">득표율</th><th>비고</th></tr></thead><tbody>${races}</tbody></table></div>
-    <div class="profile-card" style="border-left:3px solid var(--warn)">
-      <div class="dash-card__label" style="color:var(--warn);margin-bottom:6px">📉 테마주 전망 (선거 이후 국면)</div>
-      <div style="font-size:.875rem;line-height:1.7;color:var(--muted)">${esc((er.theme_stock_outlook || '').trim())}</div>
-    </div>
     <p style="color:var(--muted);font-size:.72rem;margin-top:8px">⚠️ 군소 지역 득표율은 중앙선관위 공식 최종집계로 재확인 권장.</p>`;
   document.getElementById('election-result-section').style.display = 'block';
+  showPastArchive(er.name);
 }
 
 function renderPollSignals(pollData) {

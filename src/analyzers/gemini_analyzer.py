@@ -291,10 +291,14 @@ JSON만 응답."""
 
         # 캐시 키에 국면·추적 종목 목록·시세 요약 포함 → 같은 날이라도 매핑 DB·국면이 바뀌거나
         # 장중→장 마감처럼 시세가 바뀌면 재생성 (리포트 수치가 대시보드 데이터와 어긋나지 않도록)
+        upcoming = screening_data.get("upcoming_elections") or []
+        issues = screening_data.get("political_issues") or []
         tickers = ",".join(sorted(r.get("ticker", "") for r in results))
         market = f"{summary.get('up', 0)}/{summary.get('down', 0)}/{summary.get('surge_count', 0)}"
+        # 선거 이슈가 추가·갱신되면 리포트도 다시 생성
+        issue_sig = ",".join(f"{i.get('id', '')}@{i.get('updated') or i.get('date') or ''}" for i in issues)
         ck = self._cache_key(
-            "report", f"{screening_data.get('date', '')}|{phase.get('phase', '')}|{tickers}|{market}"
+            "report", f"{screening_data.get('date', '')}|{phase.get('phase', '')}|{tickers}|{market}|{issue_sig}"
         )
         cached = self._get_cache(ck)
         if cached is not None:
@@ -320,6 +324,15 @@ JSON만 응답."""
             f"- {n}{' [' + info['outcome'] + ']' if info.get('outcome') else ''}: {info.get('avg_change_pct',0):.2f}% ({info.get('party','')}, {info.get('stock_count',0)}종목)"
             for n, info in candidates.items()
         )
+        # 다가오는 선거 일정·이슈 (config 수동 큐레이션 — 리포트가 이 목록 밖의 사실을 지어내지 않도록 그대로 전달)
+        upcoming_text = chr(10).join(
+            f"- {e.get('name','')} {e.get('date','')} (D-{e.get('days_until','?')}): {e.get('scope','')}"
+            for e in upcoming[:4]
+        ) or "- (없음)"
+        issues_text = chr(10).join(
+            f"- [{i.get('category','')}] {i.get('title','')} — {i.get('status','')} / 테마주 영향: {i.get('theme_impact_text','')}"
+            for i in issues[:6]
+        ) or "- (없음)"
         # 정책 테마별 평균 등락 (정책 테마 선별 국면 해석용)
         theme_moves: dict[str, list[float]] = {}
         for r in results:
@@ -336,8 +349,13 @@ JSON만 응답."""
             prompt = f"""정치 테마주 스크리닝 결과로 '선거 종료 후' 일일 분석 리포트를 작성해줘.
 
 상황: {phase.get('last_election_name','제9회 지방선거')} 종료 D+{phase.get('days_since_last','?')} | 단계: {phase.get('phase','선거 직후 청산 국면')}
-선거 결과: {phase.get('last_verdict','')} (투표율 {phase.get('last_turnout_pct','-')}%)
 차기 선거: {phase.get('election_name','제23대 총선')} D-{phase.get('days_until_election','?')}
+
+다가오는 선거 일정:
+{upcoming_text}
+
+다가오는 선거 이슈 (아래 목록에 있는 사실만 사용):
+{issues_text}
 
 오늘 요약:
 - 상승 {summary.get('up', 0)}개 / 하락 {summary.get('down', 0)}개 / 급등 {summary.get('surge_count', 0)}개
@@ -351,16 +369,16 @@ JSON만 응답."""
 정책 테마별 평균 등락률:
 {theme_text}
 
-정치인별 관련주 평균 등락률 ([당선]/[낙선] = 지난 선거 결과):
+정치인별 관련주 평균 등락률 ([당선] = 현직 단체장):
 {cand_text}
 
 다음 형식으로 작성 (현재 단계 '{phase.get('phase','')}'에 맞게):
 1. 오늘의 핵심 포인트 (현재 단계 관점에서 가장 중요한 움직임)
 2. 정책 테마 흐름 (국정과제 테마 중 강세/약세 테마와 이유 추정)
-3. 당선/낙선 인물 관련주 명암 (당선=공약의 예산·사업화 여부, 낙선=재료 소멸)
-4. 차기 총선 사이클까지 관망/대응 포인트
+3. 다가오는 선거 이슈 체크 (위 이슈 목록 중 테마주와 연결될 만한 것만 1~2개, 영향이 제한적이면 그렇다고 명시)
+4. 다음 선거 일정까지 관망/대응 포인트
 
-한국어로 깔끔하게, 650자 이내. 선거가 '이미 끝났다'는 전제로 작성."""
+한국어로 깔끔하게, 650자 이내. 지난 지방선거 결과 회고는 쓰지 말고 앞으로의 선거 관점으로 작성. 이슈 목록에 없는 인물·의혹·수치는 만들지 말 것."""
         else:
             prompt = f"""정치 테마주 스크리닝 결과로 일일 분석 리포트를 작성해줘.
 

@@ -93,7 +93,7 @@ def build_election_outcomes(election_result: dict, candidate_stocks: dict) -> tu
 
 
 def load_political_issues(today: str) -> list[dict]:
-    """config/political_issues.yaml → 대시보드 '정치 이슈 체크' (만료된 이슈 제외, 최신순)"""
+    """config/political_issues.yaml → '다가오는 선거 이슈' (만료된 이슈 제외, 최신순)"""
     path = ROOT / "config" / "political_issues.yaml"
     if not path.exists():
         return []
@@ -106,6 +106,32 @@ def load_political_issues(today: str) -> list[dict]:
     active = [i for i in issues if isinstance(i, dict) and str(i.get("expires") or "9999-12-31") >= today]
     active.sort(key=lambda i: str(i.get("updated") or i.get("date") or ""), reverse=True)
     return active
+
+
+def load_upcoming_elections(today: str) -> list[dict]:
+    """config/election_calendar.yaml upcoming_schedule → '다가오는 선거' (지난 일정 제외, 날짜순, D-day 포함)
+    국면 계산용 elections 와 별개라 여기 항목을 추가해도 테마주 사이클 판단은 바뀌지 않는다."""
+    path = ROOT / "config" / "election_calendar.yaml"
+    try:
+        with open(path, encoding="utf-8") as f:
+            schedule = (yaml.safe_load(f) or {}).get("upcoming_schedule") or []
+        base = datetime.date.fromisoformat(today)
+    except Exception as e:
+        print(f"다가오는 선거 일정 로드 실패 (무시): {e}")
+        return []
+    out = []
+    for e in schedule:
+        if not isinstance(e, dict) or not e.get("date"):
+            continue
+        try:
+            d = datetime.date.fromisoformat(str(e["date"]))
+        except ValueError:
+            continue
+        if d < base:
+            continue
+        out.append({**e, "date": d.isoformat(), "days_until": (d - base).days})
+    out.sort(key=lambda e: e["date"])
+    return out
 
 
 class SafeEncoder(json.JSONEncoder):
@@ -140,6 +166,12 @@ def main():
     today = now_kst.date().isoformat()
     if is_post_election:
         print(f"선거 종료 모드: {phase.get('last_election_name','')} D+{phase.get('days_since_last','?')} | {phase.get('last_verdict','')}")
+
+    # 다가오는 선거 일정 + 선거 이슈 (수동 큐레이션 — AI 리포트에도 전달하므로 먼저 로드)
+    upcoming_elections = load_upcoming_elections(today)
+    political_issues = load_political_issues(today)
+    upcoming_txt = ", ".join(f"{e.get('short') or e.get('name', '')} D-{e['days_until']}" for e in upcoming_elections)
+    print(f"다가오는 선거: {upcoming_txt or '없음'} | 선거 이슈 {len(political_issues)}건")
 
     # 후보별 관련주 매핑 (프로필·재산·정당·지역 포함)
     # 뉴스타파 API로 실시간 재산 데이터 수집
@@ -278,6 +310,8 @@ def main():
         },
         "election_phase": phase,
         "candidate_market_summary": candidate_market_summary,
+        "upcoming_elections": upcoming_elections,
+        "political_issues": political_issues,
     }
     daily_report = ""
     try:
@@ -351,9 +385,6 @@ def main():
         })
     print(f"지방선거 후보: {len(all_local_candidates)}명")
 
-    # 정치 이슈 체크 (수동 큐레이션 — 테마주 영향 점검)
-    political_issues = load_political_issues(today)
-    print(f"정치 이슈: {len(political_issues)}건")
 
     # 여론조사 수집 + 호재/악재 시그널 분석
     pdc = PollDataCollector(data_dir=str(ROOT / "data" / "polls"))
@@ -497,6 +528,7 @@ def main():
             "members": assembly_members,
         },
         "local_candidates": all_local_candidates,
+        "upcoming_elections": upcoming_elections,
         "political_issues": political_issues,
         "poll_signals": poll_signal_summary,
         "election_predictions": election_predictions,
