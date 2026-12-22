@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T21:19:42+09:00",
+  "generated_at": "2026-12-22T23:34:33+09:00",
   "election_phase": {
     "phase": "정책 테마 선별 국면",
     "pattern": "여당 압승 → 인물주 소멸, 국정과제 정책 수혜주로 차별화",
@@ -316,54 +316,6 @@
         },
         {
           "surge": false,
-          "ratio": 1.02,
-          "today_volume": 130130,
-          "avg_volume": 127907,
-          "close": 1347,
-          "change_pct": 0.37,
-          "ticker": "003310",
-          "name": "대주산업",
-          "tags": [
-            "정원오 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "정원오",
-              "party": "더불어민주당",
-              "role": "전 성동구청장 (2026 민주당 서울시장 후보 · 본선 낙선)",
-              "region": "서울",
-              "relation": "출신지(여수) 내 공장",
-              "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
-          "ratio": 0.09,
-          "today_volume": 1379,
-          "avg_volume": 15412,
-          "close": 1705,
-          "change_pct": 0.35,
-          "ticker": "306040",
-          "name": "에스제이그룹",
-          "tags": [
-            "정원오 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "정원오",
-              "party": "더불어민주당",
-              "role": "전 성동구청장 (2026 민주당 서울시장 후보 · 본선 낙선)",
-              "region": "서울",
-              "relation": "지역구(성수동) 내 부지 보유",
-              "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
           "ratio": 0.29,
           "today_volume": 317410,
           "avg_volume": 1104878,
@@ -409,6 +361,54 @@
               "election": "2026지방선거"
             }
           ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.09,
+          "today_volume": 1379,
+          "avg_volume": 15412,
+          "close": 1705,
+          "change_pct": 0.35,
+          "ticker": "306040",
+          "name": "에스제이그룹",
+          "tags": [
+            "정원오 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "정원오",
+              "party": "더불어민주당",
+              "role": "전 성동구청장 (2026 민주당 서울시장 후보 · 본선 낙선)",
+              "region": "서울",
+              "relation": "지역구(성수동) 내 부지 보유",
+              "election": "2026지방선거"
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 1.02,
+          "today_volume": 130130,
+          "avg_volume": 127907,
+          "close": 1347,
+          "change_pct": 0.37,
+          "ticker": "003310",
+          "name": "대주산업",
+          "tags": [
+            "정원오 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "정원오",
+              "party": "더불어민주당",
+              "role": "전 성동구청장 (2026 민주당 서울시장 후보 · 본선 낙선)",
+              "region": "서울",
+              "relation": "출신지(여수) 내 공장",
+              "election": "2026지방선거"
+            }
+          ]
         }
       ]
     },
@@ -442,30 +442,6 @@
       "screening": [
         {
           "surge": false,
-          "ratio": 0.92,
-          "today_volume": 41170,
-          "avg_volume": 44647,
-          "close": 136100,
-          "change_pct": 2.18,
-          "ticker": "282330",
-          "name": "BGF리테일",
-          "tags": [
-            "오세훈 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "오세훈",
-              "party": "국민의힘",
-              "role": "서울시장 (2026 당선 · 현직 수성)",
-              "region": "서울",
-              "relation": "서울시 소상공인 지원정책 수혜 기대 (CU편의점 서울 최다 매장), 골목상권 규제 완화 정책",
-              "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
           "ratio": 1.22,
           "today_volume": 1154977,
           "avg_volume": 948639,
@@ -484,6 +460,30 @@
               "role": "서울시장 (2026 당선 · 현직 수성)",
               "region": "서울",
               "relation": "서울시 UAM(도심항공) 정책",
+              "election": "2026지방선거"
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.92,
+          "today_volume": 41170,
+          "avg_volume": 44647,
+          "close": 136100,
+          "change_pct": 2.18,
+          "ticker": "282330",
+          "name": "BGF리테일",
+          "tags": [
+            "오세훈 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "오세훈",
+              "party": "국민의힘",
+              "role": "서울시장 (2026 당선 · 현직 수성)",
+              "region": "서울",
+              "relation": "서울시 소상공인 지원정책 수혜 기대 (CU편의점 서울 최다 매장), 골목상권 규제 완화 정책",
               "election": "2026지방선거"
             }
           ]
@@ -520,30 +520,6 @@
       "screening": [
         {
           "surge": false,
-          "ratio": 0.67,
-          "today_volume": 1480158,
-          "avg_volume": 2207446,
-          "close": 29650,
-          "change_pct": 0.0,
-          "ticker": "003490",
-          "name": "대한항공",
-          "tags": [
-            "김동연 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "김동연",
-              "party": "더불어민주당",
-              "role": "전 경기지사 (2026 민주당 경선 낙선)",
-              "region": "경기",
-              "relation": "경기도 항공 물류 정책",
-              "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
           "ratio": 0.97,
           "today_volume": 177073,
           "avg_volume": 182612,
@@ -562,6 +538,30 @@
               "role": "전 경기지사 (2026 민주당 경선 낙선)",
               "region": "경기",
               "relation": "경기도 반도체 클러스터 정책",
+              "election": "2026지방선거"
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.67,
+          "today_volume": 1480158,
+          "avg_volume": 2207446,
+          "close": 29650,
+          "change_pct": 0.0,
+          "ticker": "003490",
+          "name": "대한항공",
+          "tags": [
+            "김동연 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "김동연",
+              "party": "더불어민주당",
+              "role": "전 경기지사 (2026 민주당 경선 낙선)",
+              "region": "경기",
+              "relation": "경기도 항공 물류 정책",
               "election": "2026지방선거"
             }
           ]
@@ -692,30 +692,6 @@
         },
         {
           "surge": false,
-          "ratio": 0.36,
-          "today_volume": 59849,
-          "avg_volume": 167650,
-          "close": 179800,
-          "change_pct": -3.59,
-          "ticker": "010060",
-          "name": "OCI홀딩스",
-          "tags": [
-            "박찬대 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "박찬대",
-              "party": "더불어민주당",
-              "role": "인천시장 (2026 당선 · 2026.07 취임)",
-              "region": "인천",
-              "relation": "인천 기반 기업",
-              "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
           "ratio": 1.96,
           "today_volume": 1873158,
           "avg_volume": 955926,
@@ -734,6 +710,30 @@
               "role": "인천시장 (2026 당선 · 2026.07 취임)",
               "region": "인천",
               "relation": "인천 남동공단 소재 기업, 인천시장 공약(산업단지 현대화) 수혜 기대",
+              "election": "2026지방선거"
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.36,
+          "today_volume": 59849,
+          "avg_volume": 167650,
+          "close": 179800,
+          "change_pct": -3.59,
+          "ticker": "010060",
+          "name": "OCI홀딩스",
+          "tags": [
+            "박찬대 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "박찬대",
+              "party": "더불어민주당",
+              "role": "인천시장 (2026 당선 · 2026.07 취임)",
+              "region": "인천",
+              "relation": "인천 기반 기업",
               "election": "2026지방선거"
             }
           ]
@@ -773,6 +773,46 @@
         }
       ],
       "screening": [
+        {
+          "surge": false,
+          "ratio": 0.91,
+          "today_volume": 197503,
+          "avg_volume": 217237,
+          "close": 279000,
+          "change_pct": 0.36,
+          "ticker": "329180",
+          "name": "HD현대중공업",
+          "tags": [
+            "박형준 관련주",
+            "전재수 관련주",
+            "조선 테마"
+          ],
+          "reasons": [
+            {
+              "type": "local_candidate",
+              "name": "박형준",
+              "party": "국민의힘",
+              "role": "전 부산시장 (2026 낙선)",
+              "region": "부산",
+              "relation": "부산 조선업 지원 (구 현대미포조선 — 2025.12 HD현대중공업에 흡수합병)",
+              "election": "2026지방선거"
+            },
+            {
+              "type": "local_candidate",
+              "name": "전재수",
+              "party": "더불어민주당",
+              "role": "부산시장 (2026 당선 · 2026.07 취임)",
+              "region": "부산",
+              "relation": "조선업 육성 공약 (구 현대미포조선 — 2025.12 HD현대중공업에 흡수합병)",
+              "election": "2026지방선거"
+            },
+            {
+              "type": "policy_theme",
+              "theme": "조선",
+              "description": "한미 조선 협력"
+            }
+          ]
+        },
         {
           "surge": false,
           "ratio": 0.4,
@@ -828,46 +868,6 @@
               "region": "부산",
               "relation": "부산 바이오 클러스터 정책",
               "election": "2026지방선거"
-            }
-          ]
-        },
-        {
-          "surge": false,
-          "ratio": 0.91,
-          "today_volume": 197503,
-          "avg_volume": 217237,
-          "close": 279000,
-          "change_pct": 0.36,
-          "ticker": "329180",
-          "name": "HD현대중공업",
-          "tags": [
-            "박형준 관련주",
-            "전재수 관련주",
-            "조선 테마"
-          ],
-          "reasons": [
-            {
-              "type": "local_candidate",
-              "name": "박형준",
-              "party": "국민의힘",
-              "role": "전 부산시장 (2026 낙선)",
-              "region": "부산",
-              "relation": "부산 조선업 지원 (구 현대미포조선 — 2025.12 HD현대중공업에 흡수합병)",
-              "election": "2026지방선거"
-            },
-            {
-              "type": "local_candidate",
-              "name": "전재수",
-              "party": "더불어민주당",
-              "role": "부산시장 (2026 당선 · 2026.07 취임)",
-              "region": "부산",
-              "relation": "조선업 육성 공약 (구 현대미포조선 — 2025.12 HD현대중공업에 흡수합병)",
-              "election": "2026지방선거"
-            },
-            {
-              "type": "policy_theme",
-              "theme": "조선",
-              "description": "한미 조선 협력"
             }
           ]
         }
@@ -986,6 +986,81 @@
       "screening": [
         {
           "surge": false,
+          "ratio": 1.38,
+          "today_volume": 565743,
+          "avg_volume": 409511,
+          "close": 71300,
+          "change_pct": 1.42,
+          "ticker": "064350",
+          "name": "현대로템",
+          "tags": [
+            "이재명 관련주",
+            "방산 테마"
+          ],
+          "reasons": [
+            {
+              "type": "politician",
+              "name": "이재명",
+              "party": "더불어민주당",
+              "role": "대통령 (현직)",
+              "relation": "정책(방산 수출 지원)",
+              "election": ""
+            },
+            {
+              "type": "policy_theme",
+              "theme": "방산",
+              "description": ""
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.41,
+          "today_volume": 18394,
+          "avg_volume": 44881,
+          "close": 4195,
+          "change_pct": -3.12,
+          "ticker": "042940",
+          "name": "상지건설",
+          "tags": [
+            "이재명 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "politician",
+              "name": "이재명",
+              "party": "더불어민주당",
+              "role": "대통령 (현직)",
+              "relation": "측근 인사 연관",
+              "election": ""
+            }
+          ]
+        },
+        {
+          "surge": false,
+          "ratio": 0.58,
+          "today_volume": 72013,
+          "avg_volume": 124586,
+          "close": 1240,
+          "change_pct": 0.98,
+          "ticker": "013360",
+          "name": "일성건설",
+          "tags": [
+            "이재명 관련주"
+          ],
+          "reasons": [
+            {
+              "type": "politician",
+              "name": "이재명",
+              "party": "더불어민주당",
+              "role": "대통령 (현직)",
+              "relation": "측근 인사 연관",
+              "election": ""
+            }
+          ]
+        },
+        {
+          "surge": false,
           "ratio": 0.79,
           "today_volume": 1140554,
           "avg_volume": 1437132,
@@ -1015,39 +1090,16 @@
         },
         {
           "surge": false,
-          "ratio": 0.58,
-          "today_volume": 72013,
-          "avg_volume": 124586,
-          "close": 1240,
-          "change_pct": 0.98,
-          "ticker": "013360",
-          "name": "일성건설",
-          "tags": [
-            "이재명 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "politician",
-              "name": "이재명",
-              "party": "더불어민주당",
-              "role": "대통령 (현직)",
-              "relation": "측근 인사 연관",
-              "election": ""
-            }
-          ]
-        },
-        {
-          "surge": false,
-          "ratio": 1.38,
-          "today_volume": 565743,
-          "avg_volume": 409511,
-          "close": 71300,
-          "change_pct": 1.42,
-          "ticker": "064350",
-          "name": "현대로템",
+          "ratio": 0.79,
+          "today_volume": 14124846,
+          "avg_volume": 17911207,
+          "close": 177600,
+          "change_pct": -4.62,
+          "ticker": "005930",
+          "name": "삼성전자",
           "tags": [
             "이재명 관련주",
-            "방산 테마"
+            "반도체 테마"
           ],
           "reasons": [
             {
@@ -1055,13 +1107,13 @@
               "name": "이재명",
               "party": "더불어민주당",
               "role": "대통령 (현직)",
-              "relation": "정책(방산 수출 지원)",
+              "relation": "정책(반도체 클러스터 지원)",
               "election": ""
             },
             {
               "type": "policy_theme",
-              "theme": "방산",
-              "description": ""
+              "theme": "반도체",
+              "description": "경기도 반도체 클러스터(용인·평택)"
             }
           ]
         },
@@ -1097,58 +1149,6 @@
               "type": "policy_theme",
               "theme": "지방개발",
               "description": "공공기관 2차 이전·GTX 역세권 개발"
-            }
-          ]
-        },
-        {
-          "surge": false,
-          "ratio": 0.41,
-          "today_volume": 18394,
-          "avg_volume": 44881,
-          "close": 4195,
-          "change_pct": -3.12,
-          "ticker": "042940",
-          "name": "상지건설",
-          "tags": [
-            "이재명 관련주"
-          ],
-          "reasons": [
-            {
-              "type": "politician",
-              "name": "이재명",
-              "party": "더불어민주당",
-              "role": "대통령 (현직)",
-              "relation": "측근 인사 연관",
-              "election": ""
-            }
-          ]
-        },
-        {
-          "surge": false,
-          "ratio": 0.79,
-          "today_volume": 14124846,
-          "avg_volume": 17911207,
-          "close": 177600,
-          "change_pct": -4.62,
-          "ticker": "005930",
-          "name": "삼성전자",
-          "tags": [
-            "이재명 관련주",
-            "반도체 테마"
-          ],
-          "reasons": [
-            {
-              "type": "politician",
-              "name": "이재명",
-              "party": "더불어민주당",
-              "role": "대통령 (현직)",
-              "relation": "정책(반도체 클러스터 지원)",
-              "election": ""
-            },
-            {
-              "type": "policy_theme",
-              "theme": "반도체",
-              "description": "경기도 반도체 클러스터(용인·평택)"
             }
           ]
         }
@@ -2220,26 +2220,6 @@
     },
     {
       "surge": false,
-      "ratio": 1.86,
-      "today_volume": 237390,
-      "avg_volume": 127889,
-      "close": 428000,
-      "change_pct": 1.54,
-      "ticker": "079550",
-      "name": "LIG디펜스앤에어로스페이스",
-      "tags": [
-        "방산 테마"
-      ],
-      "reasons": [
-        {
-          "type": "policy_theme",
-          "theme": "방산",
-          "description": "구 LIG넥스원"
-        }
-      ]
-    },
-    {
-      "surge": false,
       "ratio": 1.22,
       "today_volume": 1154977,
       "avg_volume": 948639,
@@ -2259,6 +2239,26 @@
           "region": "서울",
           "relation": "서울시 UAM(도심항공) 정책",
           "election": "2026지방선거"
+        }
+      ]
+    },
+    {
+      "surge": false,
+      "ratio": 1.86,
+      "today_volume": 237390,
+      "avg_volume": 127889,
+      "close": 428000,
+      "change_pct": 1.54,
+      "ticker": "079550",
+      "name": "LIG디펜스앤에어로스페이스",
+      "tags": [
+        "방산 테마"
+      ],
+      "reasons": [
+        {
+          "type": "policy_theme",
+          "theme": "방산",
+          "description": "구 LIG넥스원"
         }
       ]
     },
@@ -2570,26 +2570,6 @@
     },
     {
       "surge": false,
-      "ratio": 0.76,
-      "today_volume": 456084,
-      "avg_volume": 602437,
-      "close": 289500,
-      "change_pct": 0.0,
-      "ticker": "018260",
-      "name": "삼성에스디에스",
-      "tags": [
-        "AI 테마"
-      ],
-      "reasons": [
-        {
-          "type": "policy_theme",
-          "theme": "AI",
-          "description": "공공 AI·클라우드"
-        }
-      ]
-    },
-    {
-      "surge": false,
       "ratio": 0.67,
       "today_volume": 1480158,
       "avg_volume": 2207446,
@@ -2609,6 +2589,26 @@
           "region": "경기",
           "relation": "경기도 항공 물류 정책",
           "election": "2026지방선거"
+        }
+      ]
+    },
+    {
+      "surge": false,
+      "ratio": 0.76,
+      "today_volume": 456084,
+      "avg_volume": 602437,
+      "close": 289500,
+      "change_pct": 0.0,
+      "ticker": "018260",
+      "name": "삼성에스디에스",
+      "tags": [
+        "AI 테마"
+      ],
+      "reasons": [
+        {
+          "type": "policy_theme",
+          "theme": "AI",
+          "description": "공공 AI·클라우드"
         }
       ]
     },
@@ -7679,30 +7679,30 @@
         }
       },
       {
-        "ticker": "003310",
-        "name": "대주산업",
+        "ticker": "006800",
+        "name": "미래에셋증권",
         "price": {
-          "current": 1347,
-          "ma5": 1311,
-          "ma20": 1282,
+          "current": 25100,
+          "ma5": 24720,
+          "ma20": 24571,
           "ma_signal": "golden_cross",
-          "volatility": 2.66,
-          "trend_pct": 0.45,
+          "volatility": 5.19,
+          "trend_pct": 0.49,
           "trend": "상승",
-          "rsi": 66.1,
+          "rsi": 50.3,
           "rsi_signal": "중립",
-          "change_5d": 1.89,
-          "change_20d": 12.06
+          "change_5d": 7.26,
+          "change_20d": 32.94
         },
         "volume": {
-          "today": 130130,
-          "avg_5d": 118721,
-          "avg_20d": 128018,
-          "ratio_5d": 1.1,
-          "ratio_20d": 1.02,
+          "today": 857508,
+          "avg_5d": 1209637,
+          "avg_20d": 1793790,
+          "ratio_5d": 0.71,
+          "ratio_20d": 0.48,
           "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 0.93
+          "vol_trend": "감소",
+          "vol_trend_ratio": 0.67
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -7715,7 +7715,7 @@
           "has_volume_data": true,
           "has_poll_data": false,
           "components": {
-            "price_momentum": 62.2,
+            "price_momentum": 62.4,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -7811,50 +7811,6 @@
         }
       },
       {
-        "ticker": "375500",
-        "name": "DL이앤씨",
-        "price": {
-          "current": 50200,
-          "ma5": 48410,
-          "ma20": 47475,
-          "ma_signal": "golden_cross",
-          "volatility": 3.57,
-          "trend_pct": 0.46,
-          "trend": "상승",
-          "rsi": 66.8,
-          "rsi_signal": "중립",
-          "change_5d": 7.15,
-          "change_20d": 12.81
-        },
-        "volume": {
-          "today": 216363,
-          "avg_5d": 164486,
-          "avg_20d": 242393,
-          "ratio_5d": 1.32,
-          "ratio_20d": 0.89,
-          "surge": false,
-          "vol_trend": "감소",
-          "vol_trend_ratio": 0.68
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 51.7,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 62.3,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
         "ticker": "051600",
         "name": "한전KPS",
         "price": {
@@ -7899,30 +7855,30 @@
         }
       },
       {
-        "ticker": "006800",
-        "name": "미래에셋증권",
+        "ticker": "003310",
+        "name": "대주산업",
         "price": {
-          "current": 25100,
-          "ma5": 24720,
-          "ma20": 24571,
+          "current": 1347,
+          "ma5": 1311,
+          "ma20": 1282,
           "ma_signal": "golden_cross",
-          "volatility": 5.19,
-          "trend_pct": 0.49,
+          "volatility": 2.66,
+          "trend_pct": 0.45,
           "trend": "상승",
-          "rsi": 50.3,
+          "rsi": 66.1,
           "rsi_signal": "중립",
-          "change_5d": 7.26,
-          "change_20d": 32.94
+          "change_5d": 1.89,
+          "change_20d": 12.06
         },
         "volume": {
-          "today": 857508,
-          "avg_5d": 1209637,
-          "avg_20d": 1793790,
-          "ratio_5d": 0.71,
-          "ratio_20d": 0.48,
+          "today": 130130,
+          "avg_5d": 118721,
+          "avg_20d": 128018,
+          "ratio_5d": 1.1,
+          "ratio_20d": 1.02,
           "surge": false,
-          "vol_trend": "감소",
-          "vol_trend_ratio": 0.67
+          "vol_trend": "보합",
+          "vol_trend_ratio": 0.93
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -7935,7 +7891,95 @@
           "has_volume_data": true,
           "has_poll_data": false,
           "components": {
-            "price_momentum": 62.4,
+            "price_momentum": 62.2,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "375500",
+        "name": "DL이앤씨",
+        "price": {
+          "current": 50200,
+          "ma5": 48410,
+          "ma20": 47475,
+          "ma_signal": "golden_cross",
+          "volatility": 3.57,
+          "trend_pct": 0.46,
+          "trend": "상승",
+          "rsi": 66.8,
+          "rsi_signal": "중립",
+          "change_5d": 7.15,
+          "change_20d": 12.81
+        },
+        "volume": {
+          "today": 216363,
+          "avg_5d": 164486,
+          "avg_20d": 242393,
+          "ratio_5d": 1.32,
+          "ratio_20d": 0.89,
+          "surge": false,
+          "vol_trend": "감소",
+          "vol_trend_ratio": 0.68
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 51.7,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 62.3,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "006400",
+        "name": "삼성SDI",
+        "price": {
+          "current": 438000,
+          "ma5": 469300,
+          "ma20": 462075,
+          "ma_signal": "golden_cross",
+          "volatility": 5.62,
+          "trend_pct": 0.37,
+          "trend": "상승",
+          "rsi": 44.6,
+          "rsi_signal": "중립",
+          "change_5d": -7.89,
+          "change_20d": 1.62
+        },
+        "volume": {
+          "today": 642758,
+          "avg_5d": 435661,
+          "avg_20d": 503883,
+          "ratio_5d": 1.48,
+          "ratio_20d": 1.28,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 0.86
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 51.6,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 61.8,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -8031,94 +8075,6 @@
         }
       },
       {
-        "ticker": "006400",
-        "name": "삼성SDI",
-        "price": {
-          "current": 438000,
-          "ma5": 469300,
-          "ma20": 462075,
-          "ma_signal": "golden_cross",
-          "volatility": 5.62,
-          "trend_pct": 0.37,
-          "trend": "상승",
-          "rsi": 44.6,
-          "rsi_signal": "중립",
-          "change_5d": -7.89,
-          "change_20d": 1.62
-        },
-        "volume": {
-          "today": 642758,
-          "avg_5d": 435661,
-          "avg_20d": 503883,
-          "ratio_5d": 1.48,
-          "ratio_20d": 1.28,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 0.86
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 51.6,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 61.8,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
-        "ticker": "010060",
-        "name": "OCI홀딩스",
-        "price": {
-          "current": 179800,
-          "ma5": 186700,
-          "ma20": 184640,
-          "ma_signal": "golden_cross",
-          "volatility": 5.97,
-          "trend_pct": 0.27,
-          "trend": "횡보",
-          "rsi": 40.8,
-          "rsi_signal": "중립",
-          "change_5d": -4.41,
-          "change_20d": 14.45
-        },
-        "volume": {
-          "today": 59849,
-          "avg_5d": 96795,
-          "avg_20d": 162260,
-          "ratio_5d": 0.62,
-          "ratio_20d": 0.37,
-          "surge": false,
-          "vol_trend": "감소",
-          "vol_trend_ratio": 0.6
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 51.4,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 61.4,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
         "ticker": "038500",
         "name": "삼표시멘트",
         "price": {
@@ -8143,6 +8099,50 @@
           "surge": false,
           "vol_trend": "감소",
           "vol_trend_ratio": 0.28
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 51.4,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 61.2,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "030190",
+        "name": "NICE평가정보",
+        "price": {
+          "current": 17970,
+          "ma5": 17790,
+          "ma20": 17510,
+          "ma_signal": "golden_cross",
+          "volatility": 1.78,
+          "trend_pct": 0.25,
+          "trend": "횡보",
+          "rsi": 60.9,
+          "rsi_signal": "중립",
+          "change_5d": 0.67,
+          "change_20d": 8.19
+        },
+        "volume": {
+          "today": 40437,
+          "avg_5d": 67198,
+          "avg_20d": 106242,
+          "ratio_5d": 0.6,
+          "ratio_20d": 0.38,
+          "surge": false,
+          "vol_trend": "감소",
+          "vol_trend_ratio": 0.63
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -8207,30 +8207,30 @@
         }
       },
       {
-        "ticker": "030190",
-        "name": "NICE평가정보",
+        "ticker": "010060",
+        "name": "OCI홀딩스",
         "price": {
-          "current": 17970,
-          "ma5": 17790,
-          "ma20": 17510,
+          "current": 179800,
+          "ma5": 186700,
+          "ma20": 184640,
           "ma_signal": "golden_cross",
-          "volatility": 1.78,
-          "trend_pct": 0.25,
+          "volatility": 5.97,
+          "trend_pct": 0.27,
           "trend": "횡보",
-          "rsi": 60.9,
+          "rsi": 40.8,
           "rsi_signal": "중립",
-          "change_5d": 0.67,
-          "change_20d": 8.19
+          "change_5d": -4.41,
+          "change_20d": 14.45
         },
         "volume": {
-          "today": 40437,
-          "avg_5d": 67198,
-          "avg_20d": 106242,
-          "ratio_5d": 0.6,
-          "ratio_20d": 0.38,
+          "today": 59849,
+          "avg_5d": 96795,
+          "avg_20d": 162260,
+          "ratio_5d": 0.62,
+          "ratio_20d": 0.37,
           "surge": false,
           "vol_trend": "감소",
-          "vol_trend_ratio": 0.63
+          "vol_trend_ratio": 0.6
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -8243,51 +8243,7 @@
           "has_volume_data": true,
           "has_poll_data": false,
           "components": {
-            "price_momentum": 61.2,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
-        "ticker": "018260",
-        "name": "삼성에스디에스",
-        "price": {
-          "current": 289500,
-          "ma5": 286000,
-          "ma20": 253965,
-          "ma_signal": "golden_cross",
-          "volatility": 4.65,
-          "trend_pct": 2.04,
-          "trend": "상승",
-          "rsi": 71.8,
-          "rsi_signal": "과매수",
-          "change_5d": 1.05,
-          "change_20d": 61.91
-        },
-        "volume": {
-          "today": 456084,
-          "avg_5d": 653103,
-          "avg_20d": 595119,
-          "ratio_5d": 0.7,
-          "ratio_20d": 0.77,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 1.1
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 51.1,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 60.2,
+            "price_momentum": 61.4,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -8332,6 +8288,50 @@
           "has_poll_data": false,
           "components": {
             "price_momentum": 60.4,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "018260",
+        "name": "삼성에스디에스",
+        "price": {
+          "current": 289500,
+          "ma5": 286000,
+          "ma20": 253965,
+          "ma_signal": "golden_cross",
+          "volatility": 4.65,
+          "trend_pct": 2.04,
+          "trend": "상승",
+          "rsi": 71.8,
+          "rsi_signal": "과매수",
+          "change_5d": 1.05,
+          "change_20d": 61.91
+        },
+        "volume": {
+          "today": 456084,
+          "avg_5d": 653103,
+          "avg_20d": 595119,
+          "ratio_5d": 0.7,
+          "ratio_20d": 0.77,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 1.1
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 51.1,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 60.2,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -8647,50 +8647,6 @@
         }
       },
       {
-        "ticker": "011200",
-        "name": "HMM",
-        "price": {
-          "current": 23650,
-          "ma5": 23070,
-          "ma20": 23212,
-          "ma_signal": "dead_cross",
-          "volatility": 2.62,
-          "trend_pct": 0.17,
-          "trend": "횡보",
-          "rsi": 53.2,
-          "rsi_signal": "중립",
-          "change_5d": 6.77,
-          "change_20d": 7.74
-        },
-        "volume": {
-          "today": 504628,
-          "avg_5d": 946705,
-          "avg_20d": 1213831,
-          "ratio_5d": 0.53,
-          "ratio_20d": 0.42,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 0.78
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 45.3,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 40.8,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
         "ticker": "112610",
         "name": "씨에스윈드",
         "price": {
@@ -8728,6 +8684,50 @@
           "has_poll_data": false,
           "components": {
             "price_momentum": 41.0,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "011200",
+        "name": "HMM",
+        "price": {
+          "current": 23650,
+          "ma5": 23070,
+          "ma20": 23212,
+          "ma_signal": "dead_cross",
+          "volatility": 2.62,
+          "trend_pct": 0.17,
+          "trend": "횡보",
+          "rsi": 53.2,
+          "rsi_signal": "중립",
+          "change_5d": 6.77,
+          "change_20d": 7.74
+        },
+        "volume": {
+          "today": 504628,
+          "avg_5d": 946705,
+          "avg_20d": 1213831,
+          "ratio_5d": 0.53,
+          "ratio_20d": 0.42,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 0.78
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 45.3,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 40.8,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -8779,50 +8779,6 @@
         }
       },
       {
-        "ticker": "035720",
-        "name": "카카오",
-        "price": {
-          "current": 30350,
-          "ma5": 29820,
-          "ma20": 30817,
-          "ma_signal": "dead_cross",
-          "volatility": 2.63,
-          "trend_pct": -0.15,
-          "trend": "횡보",
-          "rsi": 45.5,
-          "rsi_signal": "중립",
-          "change_5d": -4.11,
-          "change_20d": 2.36
-        },
-        "volume": {
-          "today": 1140554,
-          "avg_5d": 1879239,
-          "avg_20d": 1422303,
-          "ratio_5d": 0.61,
-          "ratio_20d": 0.8,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 1.32
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 44.8,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 39.2,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
         "ticker": "013360",
         "name": "일성건설",
         "price": {
@@ -8860,6 +8816,50 @@
           "has_poll_data": false,
           "components": {
             "price_momentum": 39.4,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "035720",
+        "name": "카카오",
+        "price": {
+          "current": 30350,
+          "ma5": 29820,
+          "ma20": 30817,
+          "ma_signal": "dead_cross",
+          "volatility": 2.63,
+          "trend_pct": -0.15,
+          "trend": "횡보",
+          "rsi": 45.5,
+          "rsi_signal": "중립",
+          "change_5d": -4.11,
+          "change_20d": 2.36
+        },
+        "volume": {
+          "today": 1140554,
+          "avg_5d": 1879239,
+          "avg_20d": 1422303,
+          "ratio_5d": 0.61,
+          "ratio_20d": 0.8,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 1.32
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 44.8,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 39.2,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -8911,50 +8911,6 @@
         }
       },
       {
-        "ticker": "003490",
-        "name": "대한항공",
-        "price": {
-          "current": 29650,
-          "ma5": 29870,
-          "ma20": 30870,
-          "ma_signal": "dead_cross",
-          "volatility": 3.4,
-          "trend_pct": -0.11,
-          "trend": "횡보",
-          "rsi": 43.6,
-          "rsi_signal": "중립",
-          "change_5d": -3.42,
-          "change_20d": -3.58
-        },
-        "volume": {
-          "today": 1480158,
-          "avg_5d": 1883947,
-          "avg_20d": 2171082,
-          "ratio_5d": 0.79,
-          "ratio_20d": 0.68,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 0.87
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 44.8,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 39.4,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
         "ticker": "071050",
         "name": "한국금융지주",
         "price": {
@@ -8999,30 +8955,74 @@
         }
       },
       {
-        "ticker": "096770",
-        "name": "SK이노베이션",
+        "ticker": "003490",
+        "name": "대한항공",
         "price": {
-          "current": 92200,
-          "ma5": 92320,
-          "ma20": 95270,
+          "current": 29650,
+          "ma5": 29870,
+          "ma20": 30870,
           "ma_signal": "dead_cross",
-          "volatility": 3.48,
-          "trend_pct": -0.19,
+          "volatility": 3.4,
+          "trend_pct": -0.11,
           "trend": "횡보",
-          "rsi": 39.6,
+          "rsi": 43.6,
           "rsi_signal": "중립",
-          "change_5d": 0.22,
-          "change_20d": 2.1
+          "change_5d": -3.42,
+          "change_20d": -3.58
         },
         "volume": {
-          "today": 226449,
-          "avg_5d": 343858,
-          "avg_20d": 426187,
-          "ratio_5d": 0.66,
-          "ratio_20d": 0.53,
+          "today": 1480158,
+          "avg_5d": 1883947,
+          "avg_20d": 2171082,
+          "ratio_5d": 0.79,
+          "ratio_20d": 0.68,
           "surge": false,
           "vol_trend": "보합",
-          "vol_trend_ratio": 0.81
+          "vol_trend_ratio": 0.87
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 44.8,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 39.4,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "097950",
+        "name": "CJ제일제당",
+        "price": {
+          "current": 183400,
+          "ma5": 182300,
+          "ma20": 187240,
+          "ma_signal": "dead_cross",
+          "volatility": 1.69,
+          "trend_pct": -0.19,
+          "trend": "횡보",
+          "rsi": 36.0,
+          "rsi_signal": "중립",
+          "change_5d": -0.92,
+          "change_20d": 3.15
+        },
+        "volume": {
+          "today": 24475,
+          "avg_5d": 38165,
+          "avg_20d": 47878,
+          "ratio_5d": 0.64,
+          "ratio_20d": 0.51,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 0.8
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -9087,30 +9087,30 @@
         }
       },
       {
-        "ticker": "097950",
-        "name": "CJ제일제당",
+        "ticker": "096770",
+        "name": "SK이노베이션",
         "price": {
-          "current": 183400,
-          "ma5": 182300,
-          "ma20": 187240,
+          "current": 92200,
+          "ma5": 92320,
+          "ma20": 95270,
           "ma_signal": "dead_cross",
-          "volatility": 1.69,
+          "volatility": 3.48,
           "trend_pct": -0.19,
           "trend": "횡보",
-          "rsi": 36.0,
+          "rsi": 39.6,
           "rsi_signal": "중립",
-          "change_5d": -0.92,
-          "change_20d": 3.15
+          "change_5d": 0.22,
+          "change_20d": 2.1
         },
         "volume": {
-          "today": 24475,
-          "avg_5d": 38165,
-          "avg_20d": 47878,
-          "ratio_5d": 0.64,
-          "ratio_20d": 0.51,
+          "today": 226449,
+          "avg_5d": 343858,
+          "avg_20d": 426187,
+          "ratio_5d": 0.66,
+          "ratio_20d": 0.53,
           "surge": false,
           "vol_trend": "보합",
-          "vol_trend_ratio": 0.8
+          "vol_trend_ratio": 0.81
         },
         "related_politicians": [],
         "cycle_phase": "정책 테마 선별 국면",
@@ -9124,50 +9124,6 @@
           "has_poll_data": false,
           "components": {
             "price_momentum": 39.0,
-            "volume_signal": 40,
-            "poll_impact": 50.0,
-            "cycle_premium": 50
-          }
-        }
-      },
-      {
-        "ticker": "035420",
-        "name": "NAVER",
-        "price": {
-          "current": 154900,
-          "ma5": 152260,
-          "ma20": 159795,
-          "ma_signal": "dead_cross",
-          "volatility": 2.96,
-          "trend_pct": -0.39,
-          "trend": "하락",
-          "rsi": 38.5,
-          "rsi_signal": "중립",
-          "change_5d": -0.51,
-          "change_20d": 1.44
-        },
-        "volume": {
-          "today": 444753,
-          "avg_5d": 925134,
-          "avg_20d": 710660,
-          "ratio_5d": 0.48,
-          "ratio_20d": 0.63,
-          "surge": false,
-          "vol_trend": "보합",
-          "vol_trend_ratio": 1.3
-        },
-        "related_politicians": [],
-        "cycle_phase": "정책 테마 선별 국면",
-        "cycle_premium": 0,
-        "composite_score": {
-          "total": 44.4,
-          "signal": "hold",
-          "signal_kr": "관망",
-          "data_quality": "medium",
-          "has_volume_data": true,
-          "has_poll_data": false,
-          "components": {
-            "price_momentum": 38.0,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -9212,6 +9168,50 @@
           "has_poll_data": false,
           "components": {
             "price_momentum": 37.8,
+            "volume_signal": 40,
+            "poll_impact": 50.0,
+            "cycle_premium": 50
+          }
+        }
+      },
+      {
+        "ticker": "035420",
+        "name": "NAVER",
+        "price": {
+          "current": 154900,
+          "ma5": 152260,
+          "ma20": 159795,
+          "ma_signal": "dead_cross",
+          "volatility": 2.96,
+          "trend_pct": -0.39,
+          "trend": "하락",
+          "rsi": 38.5,
+          "rsi_signal": "중립",
+          "change_5d": -0.51,
+          "change_20d": 1.44
+        },
+        "volume": {
+          "today": 444753,
+          "avg_5d": 925134,
+          "avg_20d": 710660,
+          "ratio_5d": 0.48,
+          "ratio_20d": 0.63,
+          "surge": false,
+          "vol_trend": "보합",
+          "vol_trend_ratio": 1.3
+        },
+        "related_politicians": [],
+        "cycle_phase": "정책 테마 선별 국면",
+        "cycle_premium": 0,
+        "composite_score": {
+          "total": 44.4,
+          "signal": "hold",
+          "signal_kr": "관망",
+          "data_quality": "medium",
+          "has_volume_data": true,
+          "has_poll_data": false,
+          "components": {
+            "price_momentum": 38.0,
             "volume_signal": 40,
             "poll_impact": 50.0,
             "cycle_premium": 50
@@ -9815,7 +9815,7 @@
         "time_weight": 0.906
       }
     ],
-    "generated_at": "2026-12-22T12:28:41.055224"
+    "generated_at": "2026-12-22T14:41:45.385404"
   },
   "calibration": {
     "weights": {
